@@ -14,6 +14,9 @@
     highlights short quotes you marked (optional)
     wantNote   why it caught your eye — want to read only
     stars, dateRead  kept from Goodreads for reference; not shown on the page
+    image      optional picture for the reading: a photo you took or a painting of yours,
+               saved in the images/ folder, e.g. "images/broken-april.jpg"
+    imageCaption  optional line under the picture, e.g. "Painting, oil on paper, 2025"
 
   Imported from Goodreads on 17 Dec 2026: 17 read, 126 want to read.
   Kindle highlights and on-device books merged in on 17 Dec 2026.

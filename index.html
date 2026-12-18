@@ -4,74 +4,93 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reading — Your Name</title>
-  <meta name="claude:search" content="A personal reading archive: books, essays, articles, newsletters and poems, with a want-to-read list and saved quotes. Visitors browse by tab, search and filter by type, topic or recommendation, and switch between a grid, stacked book spines and a columned index. Monochrome poster style with huge condensed headings, like a personal bookshelf or reading log.">
+  <meta name="claude:search" content="A personal reading archive: books, essays, articles, newsletters and poems, with a want-to-read list and saved quotes. It opens on a blue poster with typewriter capitals, then an intro sentence with tiny pictures between the words, then the three lists as folding vertical columns. Visitors search, filter by type or recommendation, and switch between a grid, stacked books and a columned index, like a long-form magazine feature or reading log.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-name" href="index.html">Your Name</a>
-    <nav class="site-nav">
-      <!-- Future sections go here, each in its own column, e.g. <a href="about.html">About</a> -->
-      <a href="index.html" class="active">Reading</a>
-    </nav>
+  <!-- Blue poster: name and nav on top, big typewriter words, one picture -->
+  <header class="poster">
+    <div class="topline">
+      <a class="site-name" href="index.html">Your Name</a>
+      <span class="presents">Your Name presents</span>
+      <nav class="site-nav">
+        <!-- Future sections go here, e.g. <a href="about.html">About</a> -->
+        <a href="index.html" class="active">Reading</a>
+      </nav>
+    </div>
+    <h1 class="sr-only">Reading: what stayed</h1>
+    <p class="w w1" aria-hidden="true">Read<br>what</p>
+    <div class="object" id="object" aria-hidden="true"><img src="images/me-4.jpg" alt=""></div>
+    <!-- Flipbook: poster variations that flash by once per press, then return to this poster -->
+    <div class="flip" id="flip" aria-hidden="true"></div>
+    <button class="press" id="press" aria-label="Play the poster animation">Press ↻</button>
+    <p class="byline">A reading<br>archive by<br>Your Name</p>
+    <p class="w w2" aria-hidden="true">stayed.</p>
+    <a class="down" href="#intro" aria-label="Scroll to the archive">↓</a>
   </header>
+  <div class="bar"></div>
 
-  <main class="wrap">
-    <!-- Poster-style hero: huge condensed words split across the page,
-         small caps text tucked into the gaps -->
-    <section class="hero">
-      <h1 class="sr-only">Reading: an archive of what stayed</h1>
-      <div class="hero-row">
-        <span class="big" aria-hidden="true">Read</span>
-        <p class="tagline">Read slowly<br>keep what stays</p>
-      </div>
-      <div class="hero-row">
-        <p class="blurb">An archive of what I've read: books, essays, articles, newsletters and poems.
-          Not a list of everything. Closer to memory: what stayed, what shaped how I think,
-          and whether I'd hand it to you.</p>
-        <span class="big" aria-hidden="true">What</span>
-      </div>
-      <div class="hero-row">
-        <span class="big" aria-hidden="true">Stayed</span>
-        <p class="credit">Your Name<br>Reading archive</p>
-      </div>
+  <main>
+    <!-- Intro: big serif sentence; each empty .thumb becomes a tiny picture of a reading -->
+    <p class="intro" id="intro">
+      An archive of what I've read: <span class="nw">books<button class="thumb" data-find="Broken April"></button>,</span>
+      essays, <span class="nw">poems<button class="thumb" data-find="Devotions"></button></span> and the
+      <span class="nw">lines<button class="thumb" data-quote="Devotions"></button></span> I couldn't let go of.
+      Not a list of everything. Closer to memory: what <span class="nw">stayed<button class="thumb" data-find="Educated"></button>,</span>
+      what shaped how I think, and whether I'd hand it to you.
+    </p>
+
+    <!-- The three lists as folding columns. The open one shows #body; the others fold into strips. -->
+    <section class="parts" id="parts">
+      <article class="part" data-list="read" data-n="I" data-name="Read"></article>
+      <article class="part" data-list="want" data-n="II" data-name="Want to read"></article>
+      <article class="part red" data-list="quotes" data-n="III" data-name="Quotes"></article>
     </section>
 
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-list="read" role="tab">Read <span class="count" id="count-read"></span></button>
-      <button class="tab" data-list="want" role="tab">Want to read <span class="count" id="count-want"></span></button>
-      <button class="tab" data-list="quotes" role="tab">Quotes <span class="count" id="count-quotes"></span></button>
-    </div>
-
-    <div class="controls">
-      <input id="search" type="search" placeholder="Search title, author, notes…" aria-label="Search">
-      <select id="type" aria-label="Type">
-        <option value="all">All types</option>
-        <option value="book">Books</option>
-        <option value="article">Articles</option>
-        <option value="essay">Essays</option>
-        <option value="newsletter">Newsletters</option>
-        <option value="poem">Poems</option>
-      </select>
-      <select id="tag" aria-label="Topic"></select>
-      <div class="segmented" id="rec" aria-label="Recommendation">
-        <button data-rec="all" class="active">All</button>
-        <button data-rec="yes">Recommended</button>
-        <button data-rec="no">Not recommended</button>
+    <div class="body" id="body">
+      <div class="head">
+        <p class="kicker" id="kicker">Part I</p>
+        <h2 id="title">Read</h2>
+        <blockquote class="pull" id="pull"></blockquote>
+        <p class="caption" id="caption"></p>
       </div>
-      <div class="segmented view-switch" id="view" aria-label="View">
-        <button data-view="grid" class="active">Grid</button>
-        <button data-view="stacks">Stacks</button>
-        <button data-view="list">List</button>
-      </div>
-    </div>
 
-    <div id="grid" class="grid"></div>
-    <p id="empty" class="empty" hidden>Nothing matches these filters.</p>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search title, author, notes…" aria-label="Search">
+        <select id="type" aria-label="Type">
+          <option value="all">All types</option>
+          <option value="book">Books</option>
+          <option value="article">Articles</option>
+          <option value="essay">Essays</option>
+          <option value="newsletter">Newsletters</option>
+          <option value="poem">Poems</option>
+        </select>
+        <select id="tag" aria-label="Topic"></select>
+        <div class="segmented" id="rec" aria-label="Recommendation">
+          <button data-rec="all" class="active">All</button>
+          <button data-rec="yes">Recommended</button>
+          <button data-rec="no">Not recommended</button>
+        </div>
+        <div class="segmented view-switch" id="view" aria-label="View">
+          <button data-view="grid" class="active">Grid</button>
+          <button data-view="stacks">Stacks</button>
+          <button data-view="list">List</button>
+        </div>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>Nothing matches these filters.</p>
+    </div>
   </main>
+
+  <footer class="foot-bar">
+    <span>© Your Name 2026</span>
+    <a href="#parts">Read</a>
+    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top</a>
+  </footer>
 
   <!-- Floating section switcher -->
   <nav class="pill" aria-label="Switch list">

@@ -38,13 +38,14 @@
     const rec = recText(r);
     return `<button class="card t-${esc(r.type)}${r.recommend === false ? " is-no" : ""}" data-i="${i}">
       <div class="cell">
+        ${r.image ? `<img class="pic" src="${esc(r.image)}" alt="" loading="lazy">` : ""}
         <div>
-          <h2>${esc(r.title)}</h2>
+          <h3>${esc(r.title)}</h3>
           <p class="author">${esc(r.author)}</p>
         </div>
         ${blurb ? `<p class="why">${esc(blurb)}</p>` : ""}
         <div class="foot">
-          <span class="label">${esc(TYPE_LABEL[r.type] || r.type)}${rec ? ` · ${rec}` : ""}</span>
+          <span class="label">${esc(TYPE_LABEL[r.type] || r.type)}${rec ? ` · <span class="${r.recommend ? "yes" : ""}">${rec}</span>` : ""}</span>
           <span class="arrow" aria-hidden="true">↘</span>
         </div>
       </div>
@@ -87,7 +88,7 @@
       ${scatter(shown)}
       <div class="columns">${cols.map(([t, rows]) => `
         <section class="col">
-          <h3>${PLURAL[t]}</h3>
+          <h4>${PLURAL[t]}</h4>
           ${rows.map(([r, i]) => `<button class="entry" data-i="${i}" title="${esc(r.author)}">${esc(r.title)}</button>`).join("")}
         </section>`).join("")}
       </div>
@@ -135,9 +136,6 @@
   }
 
   function render() {
-    $("#count-read").textContent = items.filter((r) => r.list === "read").length;
-    $("#count-want").textContent = items.filter((r) => r.list === "want").length;
-    $("#count-quotes").textContent = items.reduce((n, r) => n + (r.highlights || []).length, 0);
     $("#rec").hidden = state.list !== "read";
     $("#view").hidden = state.list === "quotes";
     const shown = items.map((r, i) => [r, i]).filter(([r]) => matches(r));
@@ -171,30 +169,115 @@
   function openDetail(r) {
     const sections = [];
     const rec = recText(r);
-    if (rec) sections.push(`<h3>Would I recommend it?</h3><p class="rec">${rec}</p>${r.why ? `<p>${esc(r.why)}</p>` : ""}`);
+    if (rec) sections.push(`<h3>Would I recommend it?</h3><p class="rec${r.recommend ? " yes" : ""}">${rec}</p>${r.why ? `<p>${esc(r.why)}</p>` : ""}`);
     if (r.list === "want" && r.wantNote) sections.push(`<h3>Why it's on my list</h3><p>${esc(r.wantNote)}</p>`);
     if (r.notes) sections.push(`<h3>Notes</h3><p>${esc(r.notes)}</p>`);
     if (hasQuotes(r)) sections.push(`<h3>Highlights</h3>${r.highlights.map((h) => `<blockquote>${esc(h)}</blockquote>`).join("")}`);
     if (r.url) sections.push(`<h3>Link</h3><p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p>`);
     if (r.tags && r.tags.length) sections.push(`<div class="tags">${r.tags.map((t) => `<span>#${esc(t)}</span>`).join("")}</div>`);
 
-    $("#detail-body").innerHTML = `<div class="detail-top t-${esc(r.type)}"><span class="meta">${meta(r)}</span>
+    $("#detail-body").innerHTML = `<div class="detail-top t-${esc(r.type)}"><span class="meta">${corner(r)}</span>
       <h2>${esc(r.title)}</h2>${r.subtitle ? `<p class="subtitle">${esc(r.subtitle)}</p>` : ""}<p class="author">${esc(r.author)}</p></div>
+      ${r.image ? `<figure class="detail-pic"><img src="${esc(r.image)}" alt="${esc(r.imageCaption || r.title)}">${r.imageCaption ? `<figcaption>${esc(r.imageCaption)}</figcaption>` : ""}</figure>` : ""}
       <div class="detail-body">${sections.join("")}</div>`;
     $("#detail").showModal();
   }
 
-  // Switch list from either the big tabs or the floating pill
+  // ---------- Folding columns ----------
+  const COUNTS = {
+    read: items.filter((r) => r.list === "read").length,
+    want: items.filter((r) => r.list === "want").length,
+    quotes: items.reduce((n, r) => n + (r.highlights || []).length, 0),
+  };
+  const CAPTION = {
+    read: "Books, essays and poems I've finished. Each one says whether I'd hand it to you, and why.",
+    want: "What's waiting: books I mean to get to, kept here so I stop forgetting them.",
+    quotes: "Lines I marked while reading, gathered in one place. Click one to see where it came from.",
+  };
+  // The pull-quote over the Read list: a short line you highlighted
+  const allQuotes = items.flatMap((r) => (r.highlights || []).map((h) => [r, h]));
+  const pullPick = allQuotes.find(([, h]) => /^Instructions for living/.test(h))
+    || allQuotes.filter(([, h]) => h.length > 30 && h.length < 110 && !h.startsWith("…"))[0];
+
+  $$(".part").forEach((p) => {
+    // A div (not a <button>) so the labels can stick to the top while you scroll past
+    p.innerHTML = `<div class="strip" role="button" tabindex="0" aria-label="Open ${p.dataset.name}"><div class="strip-in">
+      <span class="n">Part ${p.dataset.n}</span><span>${p.dataset.name} — ${COUNTS[p.dataset.list]}</span></div></div>`;
+    const strip = p.querySelector(".strip");
+    const open = () => { setList(p.dataset.list); $("#parts").scrollIntoView(); };
+    strip.addEventListener("click", open);
+    strip.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+
   function setList(list) {
     state.list = list;
-    $$(".tab, .pill-tab").forEach((x) => x.classList.toggle("active", x.dataset.list === list));
+    const part = $(`.part[data-list="${list}"]`);
+    $$(".part").forEach((p) => p.classList.toggle("open", p === part));
+    part.appendChild($("#body"));
+    $$(".pill-tab").forEach((x) => x.classList.toggle("active", x.dataset.list === list));
+    $("#kicker").textContent = "Part " + part.dataset.n;
+    $("#title").innerHTML = `${esc(part.dataset.name)}<span class="count">${COUNTS[list]}</span>`;
+    $("#caption").textContent = CAPTION[list];
+    const pull = $("#pull");
+    pull.hidden = !(list === "read" && pullPick);
+    if (!pull.hidden) pull.innerHTML = `“${esc(pullPick[1])}”<cite>${esc(pullPick[0].author)}, ${esc(pullPick[0].title)}</cite>`;
     fillTags(); render();
   }
-  $$(".tab").forEach((b) => b.addEventListener("click", () => setList(b.dataset.list)));
   $$(".pill-tab").forEach((b) => b.addEventListener("click", () => {
     setList(b.dataset.list);
-    $(".tabs").scrollIntoView({ behavior: "smooth" });
+    $("#parts").scrollIntoView();
   }));
+
+  // ---------- Tiny pictures in the intro, and the poster's picture ----------
+  const byTitle = (t) => items.findIndex((r) => r.title.toLowerCase().startsWith(t.toLowerCase()));
+  function miniFor(r, quote) {
+    if (r.image && !quote) return `<img src="${esc(r.image)}" alt="">`;
+    if (quote) return `<span class="mini q">${esc((r.highlights || [""])[0].slice(0, 90))}</span>`;
+    return `<span class="mini${r.recommend ? " b" : ""}">${esc(r.title)}</span>`;
+  }
+  $$(".thumb").forEach((b) => {
+    const i = byTitle(b.dataset.find || b.dataset.quote);
+    if (i < 0) { b.remove(); return; }
+    const r = items[i];
+    b.dataset.i = i;
+    b.title = r.title;
+    b.setAttribute("aria-label", `${r.title}, ${r.author}`);
+    b.innerHTML = miniFor(r, !!b.dataset.quote);
+    b.addEventListener("click", () => openDetail(r));
+  });
+  // ---------- Poster flipbook: plays once per press, never loops ----------
+  const ME = "images/me-4.jpg";   // one picture, used in every frame
+  const pic = (cls) => `<img class="${cls}" src="${ME}" alt="">`;
+  const corner = (l, r) => `<span class="f-meta l">${l}</span><span class="f-meta r">${r}</span>`;
+  // Each frame: background tone and its HTML. The photo is always big: full height, half the poster, or full bleed.
+  const FRAMES = [
+    ["blue",  `<p class="f-vert serif white l">Read</p>${pic("f-tall")}<p class="f-vert cond white r">Stayed</p>${corner("A reading<br>archive", "Books<br>Essays<br>Poems")}`],
+    ["dark",  `${pic("f-half")}<div class="f-side blue-bg"><p class="f-say white">Every page I kept brought me a little closer to myself.</p></div>${corner("", "Read<br>What<br>Stayed")}`],
+    ["light", `${pic("f-bleed r")}<p class="f-type blue tl">Pay<br>atten-<br>tion.</p>`],
+    ["blue",  `${pic("f-tall")}<p class="f-vert cond white over">Reading</p>${corner(`${COUNTS.read} read`, `${COUNTS.quotes}<br>lines kept`)}`],
+    ["dark",  `${pic("f-bleed")}<p class="f-serif white bl">Be<br>astonished.</p>`],
+    ["blue",  `<div class="f-side l"><p class="f-num white">${COUNTS.read}<small>read · ${COUNTS.want} waiting</small></p></div>${pic("f-half r")}`],
+    ["light", `<p class="f-vert serif blue l">What</p>${pic("f-tall")}<p class="f-vert cond blue r">Stayed</p>`],
+  ];
+  const flip = $("#flip");
+  flip.innerHTML = FRAMES.map(([tone, html]) => `<div class="frame ${tone}">${html}</div>`).join("");
+  new Image().src = ME;   // preload so frames don't flash empty
+  const poster = $(".poster");
+  let playing = false;
+  function playFlip() {
+    if (playing || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    playing = true;
+    const frames = [...flip.children];
+    let k = 0;
+    const step = () => {
+      frames.forEach((f, j) => f.classList.toggle("on", j === k));
+      poster.dataset.tone = k < frames.length ? FRAMES[k][0] : "";
+      if (k++ < frames.length) setTimeout(step, k === 1 ? 120 : 170);
+      else playing = false;            // back on the resting poster; waits for the next press
+    };
+    step();
+  }
+  poster.addEventListener("click", (e) => { if (!e.target.closest("a")) playFlip(); });
 
   $("#search").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
   $("#type").addEventListener("change", (e) => { state.type = e.target.value; render(); });
@@ -219,7 +302,7 @@
   // Show the floating pill only once the big tabs have scrolled out of view
   const pill = $(".pill");
   new IntersectionObserver(([e]) => pill.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0))
-    .observe($(".tabs"));
+    .observe($(".intro"));
 
-  fillTags(); render();
+  setList("read");
 })();
