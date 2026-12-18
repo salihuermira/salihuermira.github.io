@@ -292,19 +292,12 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 .nw { white-space: nowrap; }
 
 /* ---------- Poster flipbook ---------- */
-.poster { cursor: pointer; }
 .object { width: clamp(170px, 21vw, 300px); top: 30%; left: 44%; transform: rotate(-3deg); }
 .object img { aspect-ratio: 4 / 5; object-fit: cover; }
-.press {
-  position: absolute; z-index: 4; left: calc(44% + clamp(170px, 21vw, 300px) + 22px); top: 31%;
-  border: 1px solid currentColor; background: none; color: inherit; border-radius: 999px; cursor: pointer;
-  padding: 8px 14px; font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em;
-}
-.press:hover { background: #fff; color: var(--blue); }
 .topline, .byline, .down { z-index: 4; position: relative; }
 .byline, .down { position: absolute; }
 .poster[data-tone="light"] .topline, .poster[data-tone="light"] .byline,
-.poster[data-tone="light"] .down, .poster[data-tone="light"] .press { color: var(--blue); }
+.poster[data-tone="light"] .down { color: var(--blue); }
 
 .flip { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .frame { position: absolute; inset: 0; display: none; overflow: hidden; }
@@ -346,7 +339,6 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 
 @media (max-width: 700px) {
   .object { left: auto; right: 8%; top: 34%; width: 50vw; }
-  .press { left: auto; right: 14px; top: 56px; bottom: auto; }
   .byline { bottom: 22px; }
   .f-meta { top: 96px; }
   .f-tall { height: 74%; top: 13%; }

@@ -245,7 +245,7 @@
     b.innerHTML = miniFor(r, !!b.dataset.quote);
     b.addEventListener("click", () => openDetail(r));
   });
-  // ---------- Poster flipbook: plays once per press, never loops ----------
+  // ---------- Poster flipbook: plays once on hover (tap on phones), never loops ----------
   const ME = "images/me-4.jpg";   // one picture, used in every frame
   const pic = (cls) => `<img class="${cls}" src="${ME}" alt="">`;
   const corner = (l, r) => `<span class="f-meta l">${l}</span><span class="f-meta r">${r}</span>`;
@@ -273,11 +273,14 @@
       frames.forEach((f, j) => f.classList.toggle("on", j === k));
       poster.dataset.tone = k < frames.length ? FRAMES[k][0] : "";
       if (k++ < frames.length) setTimeout(step, k === 1 ? 120 : 170);
-      else playing = false;            // back on the resting poster; waits for the next press
+      else playing = false;            // back on the resting poster; waits for the next hover
     };
     step();
   }
-  poster.addEventListener("click", (e) => { if (!e.target.closest("a")) playFlip(); });
+  poster.addEventListener("mouseenter", playFlip);             // once each time the cursor comes in
+  poster.addEventListener("pointerdown", (e) => {                // phones have no hover: a tap plays it
+    if (e.pointerType === "touch" && !e.target.closest("a")) playFlip();
+  });
 
   $("#search").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
   $("#type").addEventListener("change", (e) => { state.type = e.target.value; render(); });
