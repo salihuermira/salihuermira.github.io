@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lock the private section</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    body { margin: 0; padding: 28px; max-width: 860px; font-family: "IBM Plex Mono", monospace; font-size: 14px; background: #f4f2ec; color: #141414; }
+    h1 { font-size: 1.2rem; text-transform: uppercase; letter-spacing: .06em; }
+    p.help { color: #6b6963; line-height: 1.5; }
+    textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; border: 1px solid #141414; background: #fbfaf6; }
+    #text { height: 340px; }
+    #out { height: 110px; font-size: 11px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+    input { font: inherit; padding: 9px 10px; border: 1px solid #141414; background: #fbfaf6; min-width: 220px; }
+    button { font: inherit; padding: 9px 16px; border: 1px solid #141414; background: #141414; color: #f4f2ec; cursor: pointer; text-transform: uppercase; font-size: 12px; }
+    button.ghost { background: none; color: #141414; }
+    #msg { color: #e0261f; min-height: 1.4em; }
+    #msg.bad { color: #e0261f; }
+  </style>
+</head>
+<body>
+  <h1>Lock the private section</h1>
+  <p class="help">Everything happens in this browser tab; nothing is sent anywhere. Write your entries below, choose a long password,
+    and press Lock. You get a new <b>private.js</b> file: it replaces <b>data/private.js</b> on the site. Only the scrambled version is stored there.
+    There is no password reset: if you forget it, the content can't be recovered, so keep your own copy.</p>
+
+  <div class="row">
+    <input id="open-pw" type="password" placeholder="Current password" autocomplete="current-password">
+    <button class="ghost" id="open">Open what's locked now</button>
+  </div>
+
+  <p class="help">Format: a line starting with <b># </b> starts a new entry and is its title. An optional next line with a date (2026-12-18).
+    Then paragraphs, separated by blank lines. <b>## </b> makes a subheading, <b>&gt; </b> a quote.</p>
+  <textarea id="text" spellcheck="true" placeholder="# My first private note&#10;2026-12-18&#10;&#10;Write here."></textarea>
+
+  <div class="row">
+    <input id="pw1" type="password" placeholder="New password (12+ characters)" autocomplete="new-password">
+    <input id="pw2" type="password" placeholder="Same password again" autocomplete="new-password">
+    <button id="lock">Lock</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <textarea id="out" readonly placeholder="The locked file appears here."></textarea>
+  <div class="row">
+    <button class="ghost" id="download" disabled>Download private.js</button>
+    <button class="ghost" id="copy" disabled>Copy</button>
+  </div>
+
+  <script src="../data/private.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const enc = new TextEncoder();
+    const b64 = (u8) => btoa(String.fromCharCode(...u8));
+    const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    const ITER = 600000;
+    const say = (t, bad) => { $("#msg").textContent = t; $("#msg").className = bad ? "bad" : ""; };
+
+    async function keyFrom(pw, salt, usage) {
+      const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: ITER, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, [usage]);
+    }
+    function parse(text) {
+      const entries = [];
+      for (const chunk of text.split(/^# /m).slice(1)) {
+        const lines = chunk.split("\n");
+        const title = lines.shift().trim();
+        let date = "";
+        if (/^\d{4}-\d{2}-\d{2}\s*$/.test(lines[0] || "")) date = lines.shift().trim();
+        const body = lines.join("\n").split(/\n\s*\n/).map((p) => p.trim().replace(/\n/g, " ")).filter(Boolean);
+        entries.push({ title, date, body });
+      }
+      return { entries };
+    }
+    const unparse = (d) => (d.entries || []).map((e) => `# ${e.title}\n${e.date ? e.date + "\n" : ""}\n${(e.body || []).join("\n\n")}`).join("\n\n");
+
+    $("#open").addEventListener("click", async () => {
+      const P = window.PRIVATE;
+      if (!P) return say("Nothing is locked yet.", true);
+      try {
+        const base = await crypto.subtle.importKey("raw", enc.encode($("#open-pw").value), "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb64(P.salt), iterations: P.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(P.iv) }, key, unb64(P.ct));
+        $("#text").value = unparse(JSON.parse(new TextDecoder().decode(plain)));
+        $("#open-pw").value = "";
+        say("Opened. Edit below, then lock it again.");
+      } catch { say("That's not the password.", true); }
+    });
+
+    let file = "";
+    $("#lock").addEventListener("click", async () => {
+      const pw = $("#pw1").value;
+      if (pw.length < 12) return say("Use at least 12 characters. A few random words works well.", true);
+      if (pw !== $("#pw2").value) return say("The two passwords don't match.", true);
+      const data = parse($("#text").value);
+      if (!data.entries.length) return say("Start each entry with a line beginning '# '.", true);
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await keyFrom(pw, salt, "encrypt"), enc.encode(JSON.stringify(data))));
+      file = "/* Private section, encrypted. Readable only with the password, in the browser.\n   Make a new version with tools/lock.html. */\n" +
+        "window.PRIVATE = " + JSON.stringify({ v: 1, iter: ITER, salt: b64(salt), iv: b64(iv), ct: b64(ct) }) + ";\n";
+      $("#out").value = file;
+      $("#pw1").value = $("#pw2").value = "";
+      $("#download").disabled = $("#copy").disabled = false;
+      say(`Locked ${data.entries.length} ${data.entries.length === 1 ? "entry" : "entries"}. Download the file and put it in data/.`);
+    });
+    $("#download").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([file], { type: "text/javascript" }));
+      a.download = "private.js"; a.click();
+    });
+    $("#copy").addEventListener("click", () => navigator.clipboard.writeText(file).then(() => say("Copied.")));
+  </script>
+</body>
+</html>

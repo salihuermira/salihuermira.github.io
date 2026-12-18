@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journal — Your Name</title>
+  <meta name="description" content="Pages scanned from my notebooks. Some of them, not all.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="journal">
+  <header class="page-top">
+    <div class="topline">
+      <a class="site-name" href="index.html">Your Name</a>
+      <span class="presents">Your Name presents</span>
+      <nav class="site-nav" aria-label="Sections"></nav>
+    </div>
+    <div class="page-head">
+      <p class="page-n">Part IV</p>
+      <h1 class="page-title">From the<br>journal.</h1>
+      <p class="page-cap">Pages scanned from my notebooks. Some of them, not all.</p>
+    </div>
+  </header>
+  <div class="bar"></div>
+
+  <main class="section" id="main"></main>
+
+  <footer class="foot-bar">
+    <span>© Your Name 2026</span>
+    <a href="index.html">Home</a>
+    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top</a>
+  </footer>
+
+  <dialog id="detail">
+    <button class="close">Close</button>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <script src="data/journal.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/sections.js"></script>
+</body>
+</html>

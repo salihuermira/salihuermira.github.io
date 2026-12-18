@@ -245,43 +245,6 @@
     b.innerHTML = miniFor(r, !!b.dataset.quote);
     b.addEventListener("click", () => openDetail(r));
   });
-  // ---------- Poster flipbook: plays once on hover (tap on phones), never loops ----------
-  const ME = "images/me-4.jpg";   // one picture, used in every frame
-  const pic = (cls) => `<img class="${cls}" src="${ME}" alt="">`;
-  const corner = (l, r) => `<span class="f-meta l">${l}</span><span class="f-meta r">${r}</span>`;
-  // Each frame: background tone and its HTML. The photo is always big: full height, half the poster, or full bleed.
-  const FRAMES = [
-    ["blue",  `<p class="f-vert serif white l">Read</p>${pic("f-tall")}<p class="f-vert cond white r">Stayed</p>${corner("A reading<br>archive", "Books<br>Essays<br>Poems")}`],
-    ["dark",  `${pic("f-half")}<div class="f-side blue-bg"><p class="f-say white">Every page I kept brought me a little closer to myself.</p></div>${corner("", "Read<br>What<br>Stayed")}`],
-    ["light", `${pic("f-bleed r")}<p class="f-type blue tl">Pay<br>atten-<br>tion.</p>`],
-    ["blue",  `${pic("f-tall")}<p class="f-vert cond white over">Reading</p>${corner(`${COUNTS.read} read`, `${COUNTS.quotes}<br>lines kept`)}`],
-    ["dark",  `${pic("f-bleed")}<p class="f-serif white bl">Be<br>astonished.</p>`],
-    ["blue",  `<div class="f-side l"><p class="f-num white">${COUNTS.read}<small>read · ${COUNTS.want} waiting</small></p></div>${pic("f-half r")}`],
-    ["light", `<p class="f-vert serif blue l">What</p>${pic("f-tall")}<p class="f-vert cond blue r">Stayed</p>`],
-  ];
-  const flip = $("#flip");
-  flip.innerHTML = FRAMES.map(([tone, html]) => `<div class="frame ${tone}">${html}</div>`).join("");
-  new Image().src = ME;   // preload so frames don't flash empty
-  const poster = $(".poster");
-  let playing = false;
-  function playFlip() {
-    if (playing || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    playing = true;
-    const frames = [...flip.children];
-    let k = 0;
-    const step = () => {
-      frames.forEach((f, j) => f.classList.toggle("on", j === k));
-      poster.dataset.tone = k < frames.length ? FRAMES[k][0] : "";
-      if (k++ < frames.length) setTimeout(step, k === 1 ? 120 : 170);
-      else playing = false;            // back on the resting poster; waits for the next hover
-    };
-    step();
-  }
-  poster.addEventListener("mouseenter", playFlip);             // once each time the cursor comes in
-  poster.addEventListener("pointerdown", (e) => {                // phones have no hover: a tap plays it
-    if (e.pointerType === "touch" && !e.target.closest("a")) playFlip();
-  });
-
   $("#search").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
   $("#type").addEventListener("change", (e) => { state.type = e.target.value; render(); });
   $("#tag").addEventListener("change", (e) => { state.tag = e.target.value; render(); });

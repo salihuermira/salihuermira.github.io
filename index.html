@@ -3,107 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reading — Your Name</title>
-  <meta name="claude:search" content="A personal reading archive: books, essays, articles, newsletters and poems, with a want-to-read list and saved quotes. It opens on a blue poster with typewriter capitals, then an intro sentence with tiny pictures between the words, then the three lists as folding vertical columns. Visitors search, filter by type or recommendation, and switch between a grid, stacked books and a columned index, like a long-form magazine feature or reading log.">
+  <title>Your Name</title>
+  <meta name="description" content="The personal website of Your Name: reading, projects, writing, a journal, friends' work and pictures.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <!-- Blue poster: name and nav on top, big typewriter words, one picture -->
+<body data-page="home">
   <header class="poster">
     <div class="topline">
       <a class="site-name" href="index.html">Your Name</a>
       <span class="presents">Your Name presents</span>
-      <nav class="site-nav">
-        <!-- Future sections go here, e.g. <a href="about.html">About</a> -->
-        <a href="index.html" class="active">Reading</a>
-      </nav>
+      <nav class="site-nav" aria-label="Sections"></nav>
     </div>
-    <h1 class="sr-only">Reading: what stayed</h1>
-    <p class="w w1" aria-hidden="true">Read<br>what</p>
+    <h1 class="sr-only">Your Name</h1>
+    <p class="w w1" aria-hidden="true">Made,<br>read,</p>
     <div class="object" id="object" aria-hidden="true"><img src="images/me-4.jpg" alt=""></div>
     <!-- Flipbook: poster variations that flash by once when the cursor enters the poster, then return to this poster -->
     <div class="flip" id="flip" aria-hidden="true"></div>
-    <p class="byline">A reading<br>archive by<br>Your Name</p>
-    <p class="w w2" aria-hidden="true">stayed.</p>
-    <a class="down" href="#intro" aria-label="Scroll to the archive">↓</a>
+    <p class="byline">A personal<br>website by<br>Your Name</p>
+    <p class="w w2" aria-hidden="true">kept.</p>
+    <a class="down" href="#toc" aria-label="Scroll to the sections">↓</a>
   </header>
   <div class="bar"></div>
 
   <main>
-    <!-- Intro: big serif sentence; each empty .thumb becomes a tiny picture of a reading -->
-    <p class="intro" id="intro">
-      An archive of what I've read: <span class="nw">books<button class="thumb" data-find="Broken April"></button>,</span>
-      essays, <span class="nw">poems<button class="thumb" data-find="Devotions"></button></span> and the
-      <span class="nw">lines<button class="thumb" data-quote="Devotions"></button></span> I couldn't let go of.
-      Not a list of everything. Closer to memory: what <span class="nw">stayed<button class="thumb" data-find="Educated"></button>,</span>
-      what shaped how I think, and whether I'd hand it to you.
-    </p>
-
-    <!-- The three lists as folding columns. The open one shows #body; the others fold into strips. -->
-    <section class="parts" id="parts">
-      <article class="part" data-list="read" data-n="I" data-name="Read"></article>
-      <article class="part" data-list="want" data-n="II" data-name="Want to read"></article>
-      <article class="part red" data-list="quotes" data-n="III" data-name="Quotes"></article>
-    </section>
-
-    <div class="body" id="body">
-      <div class="head">
-        <p class="kicker" id="kicker">Part I</p>
-        <h2 id="title">Read</h2>
-        <blockquote class="pull" id="pull"></blockquote>
-        <p class="caption" id="caption"></p>
-      </div>
-
-      <div class="controls">
-        <input id="search" type="search" placeholder="Search title, author, notes…" aria-label="Search">
-        <select id="type" aria-label="Type">
-          <option value="all">All types</option>
-          <option value="book">Books</option>
-          <option value="article">Articles</option>
-          <option value="essay">Essays</option>
-          <option value="newsletter">Newsletters</option>
-          <option value="poem">Poems</option>
-        </select>
-        <select id="tag" aria-label="Topic"></select>
-        <div class="segmented" id="rec" aria-label="Recommendation">
-          <button data-rec="all" class="active">All</button>
-          <button data-rec="yes">Recommended</button>
-          <button data-rec="no">Not recommended</button>
-        </div>
-        <div class="segmented view-switch" id="view" aria-label="View">
-          <button data-view="grid" class="active">Grid</button>
-          <button data-view="stacks">Stacks</button>
-          <button data-view="list">List</button>
-        </div>
-      </div>
-
-      <div id="grid" class="grid"></div>
-      <p id="empty" class="empty" hidden>Nothing matches these filters.</p>
-    </div>
+    <!-- SAMPLE LINE: replace with your own words -->
+    <p class="intro home-intro">I read slowly, build small things, keep a journal, and take pictures of what I love. This is where all of it lives.</p>
+    <nav class="toc" id="toc" aria-label="Sections"></nav>
   </main>
 
   <footer class="foot-bar">
     <span>© Your Name 2026</span>
-    <a href="#parts">Read</a>
+    <a href="index.html">Home</a>
     <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top</a>
   </footer>
 
-  <!-- Floating section switcher -->
-  <nav class="pill" aria-label="Switch list">
-    <button class="pill-tab active" data-list="read">Read</button>
-    <button class="pill-tab" data-list="want">Want to read</button>
-    <button class="pill-tab" data-list="quotes">Quotes</button>
-  </nav>
-
-  <dialog id="detail">
-    <button class="close">Close</button>
-    <div id="detail-body"></div>
-  </dialog>
-
   <script src="data/readings.js"></script>
-  <script src="js/reading.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="data/writing.js"></script>
+  <script src="data/journal.js"></script>
+  <script src="data/friends.js"></script>
+  <script src="data/gallery.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>
