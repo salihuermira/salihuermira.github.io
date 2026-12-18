@@ -351,3 +351,10 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
   .f-vert.l { left: 0; } .f-vert.r { right: 0; }
   .bl { bottom: 18%; }
 }
+
+/* ---------- Resting poster: the photo big, full height on the right ---------- */
+.poster .object { top: 0; right: 0; left: auto; bottom: 0; width: 44%; height: 100%; transform: none; z-index: 0; }
+.poster .object img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 30%; box-shadow: none; }
+@media (max-width: 700px) {
+  .poster .object { top: 0; right: 0; left: auto; width: 62%; height: 100%; }
+}
