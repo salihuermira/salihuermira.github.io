@@ -44,10 +44,9 @@
   const toc = $("#toc");
   if (toc) {
     toc.innerHTML = SECTIONS.map((s) => `
-      <a class="toc-row${s.id === "private" ? " locked" : ""}" href="${s.href}">
+      <a class="toc-row no-desc${s.id === "private" ? " locked" : ""}" href="${s.href}">
         <span class="toc-n">${s.n}</span>
         <span class="toc-name">${esc(s.name)}</span>
-        <span class="toc-desc">${esc(s.desc)}</span>
         <span class="toc-count">${esc(COUNT_LABEL[s.id] || "")}</span>
         <span class="toc-arr" aria-hidden="true">→</span>
       </a>`).join("");
@@ -57,18 +56,15 @@
   if (!$("#flip")) return;
   const ME = "images/me-4.jpg";   // one picture, used in every frame
   const pic = (cls) => `<img class="${cls}" src="${ME}" alt="">`;
-  const corner = (l, r) => `<span class="f-meta l">${l}</span><span class="f-meta r">${r}</span>`;
-  // Each frame: background tone and its HTML. The photo is always big: full height, half the poster, or full bleed.
-  // Words cover the whole site; counts come from the data files loaded on the home page.
-  const n = (arr) => (arr || []).length;
+  // Each frame: a background tone and the photo in a different crop. No words: just the picture moving.
   const FRAMES = [
-    ["blue",  `<p class="f-vert serif white l">Read</p>${pic("f-tall")}<p class="f-vert cond white r">Built</p>${corner("A personal<br>website", "Reading<br>Writing<br>Journal")}`],
-    ["dark",  `${pic("f-half")}<div class="f-side blue-bg"><p class="f-say white">A place for what I read, make, write, and keep.</p></div>${corner("", "Made<br>Read<br>Kept")}`],
-    ["light", `${pic("f-bleed r")}<p class="f-type blue tl">Pay<br>atten-<br>tion.</p>`],
-    ["blue",  `${pic("f-tall")}<p class="f-vert cond white over">Writing</p>${corner(`${COUNTS.read} read`, `${n(window.PROJECTS)}<br>projects`)}`],
-    ["dark",  `${pic("f-bleed")}<p class="f-serif white bl">Be<br>astonished.</p>`],
-    ["blue",  `<div class="f-side l"><p class="f-num white">${COUNTS.read}<small>read · ${n(window.PROJECTS)} built · ${n(window.WRITINGS)} written · ${n(window.JOURNAL)} pages</small></p></div>${pic("f-half r")}`],
-    ["light", `<p class="f-vert serif blue l">Made</p>${pic("f-tall")}<p class="f-vert cond blue r">Kept</p>`],
+    ["blue",  pic("f-tall")],
+    ["dark",  `${pic("f-half")}<div class="f-side blue-bg"></div>`],
+    ["light", pic("f-bleed r")],
+    ["blue",  pic("f-half r")],
+    ["dark",  pic("f-bleed")],
+    ["light", pic("f-tall")],
+    ["blue",  pic("f-half")],
   ];
   const flip = $("#flip");
   flip.innerHTML = FRAMES.map(([tone, html]) => `<div class="frame ${tone}">${html}</div>`).join("");
