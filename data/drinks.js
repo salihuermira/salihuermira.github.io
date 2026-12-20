@@ -1,6 +1,7 @@
 /* The Berlin search for the best espresso martini and amaretto sour. One entry per drink, per visit.
    Fields: drink ("espresso" or "amaretto"), bar, area, date (YYYY-MM-DD), price (euros, optional),
    scores: each person's scores out of 10. With categories: { Me: { glass: 8, foam: 9, … } }. Without: { Me: 8 }.
+   Judges: Me, Airinë, Valerie (only when visiting). Leave out anyone who wasn't there; they don't affect the average.
    details: what it actually was, per category, e.g. { glass: "Chilled coupe", coffee: "Fresh espresso" } (optional),
    note (optional).
    A person's score is the average of their categories; a bar's score is the average of everyone's, over every visit. */
@@ -25,10 +26,11 @@ window.DRINK_CATEGORIES = {
   ],
 };
 
-/* Every bar on the list, scored or not. Use the same name here and in DRINKS below. */
+/* Every bar on the list, scored or not. Use the same name here and in DRINKS below.
+   If a bar only makes one of the two, add serves: ["espresso"] or serves: ["amaretto"]; the other shows "Not served". */
 window.DRINK_BARS = [
   { name: "Fabelhaft", area: "Kreuzberg", street: "Schönleinstraße 6" },
-  { name: "Zacharias Tagesbar", area: "Prenzlauer Berg", street: "Oderberger Straße 7" },
+  { name: "Zacharias Tagesbar", area: "Prenzlauer Berg", street: "Oderberger Straße 7", serves: ["espresso"] },
   { name: "Pinci", area: "Mitte", street: "Große Hamburger Straße 42" },
   { name: "Le Coronarie", area: "Mitte", street: "Auguststraße 53" },
 ];

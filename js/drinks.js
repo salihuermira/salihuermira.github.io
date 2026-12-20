@@ -34,7 +34,10 @@
 
   // The whole list of bars, with the score for each drink once there is one
   const E = rank("espresso"), A = rank("amaretto");
-  const cell = (list, bar) => one(list.find((r) => r.bar === bar)?.score);
+  const cell = (list, bar, drink) => {
+    const score = list.find((r) => r.bar === bar.name)?.score;
+    return score == null && bar.serves && !bar.serves.includes(drink) ? '<span class="d-none">Not served</span>' : one(score);
+  };
   // Opens Google Maps on the bar's name and address; set "map" on a bar to use an exact link instead
   const mapUrl = (b) => b.map || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([b.name, b.street, "Berlin"].filter(Boolean).join(", "));
   const bars = [...(window.DRINK_BARS || [])];
@@ -43,7 +46,7 @@
     <table><caption>The bars</caption>
       <thead><tr><th scope="col">Bar</th><th scope="col">Espresso martini</th><th scope="col">Amaretto sour</th></tr></thead>
       <tbody>${bars.map((b) => `<tr><th scope="row"><a href="${esc(mapUrl(b))}" target="_blank" rel="noopener" title="Open in Google Maps">${esc(b.name)} ↗</a><small>${[b.street, b.area].filter(Boolean).map(esc).join(", ")}</small></th>
-        <td>${cell(E, b.name)}</td><td>${cell(A, b.name)}</td></tr>`).join("")}</tbody>
+        <td>${cell(E, b, "espresso")}</td><td>${cell(A, b, "amaretto")}</td></tr>`).join("")}</tbody>
     </table>`;
 
   for (const [drink, name] of [["espresso", "Espresso martini"], ["amaretto", "Amaretto sour"]]) {
