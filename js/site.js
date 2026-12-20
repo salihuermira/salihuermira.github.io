@@ -18,22 +18,6 @@
   window.SECTIONS = SECTIONS;
   const page = document.body.dataset.page;
 
-  const R = window.READINGS || [];
-  const COUNTS = {
-    read: R.filter((r) => r.list === "read").length,
-    want: R.filter((r) => r.list === "want").length,
-    quotes: R.reduce((n, r) => n + (r.highlights || []).length, 0),
-  };
-  const COUNT_LABEL = {
-    reading: COUNTS.read ? `${COUNTS.read} read` : "",
-    built: window.PROJECTS ? `${window.PROJECTS.length} projects` : "",
-    writing: window.WRITINGS ? `${window.WRITINGS.length} pieces` : "",
-    journal: window.JOURNAL ? `${window.JOURNAL.length} pages` : "",
-    friends: window.FRIENDS ? `${window.FRIENDS.length} friends` : "",
-    gallery: window.GALLERY ? `${window.GALLERY.length} pictures` : "",
-    private: "Locked",
-  };
-
   // Top nav on every page
   document.querySelectorAll(".site-nav").forEach((nav) => {
     nav.innerHTML = SECTIONS.map((s) =>
@@ -47,7 +31,7 @@
       <a class="toc-row no-desc${s.id === "private" ? " locked" : ""}" href="${s.href}">
         <span class="toc-n">${s.n}</span>
         <span class="toc-name">${esc(s.name)}</span>
-        <span class="toc-count">${esc(COUNT_LABEL[s.id] || "")}</span>
+        <span class="toc-count">${s.id === "private" ? "Locked" : ""}</span>
         <span class="toc-arr" aria-hidden="true">→</span>
       </a>`).join("");
   }

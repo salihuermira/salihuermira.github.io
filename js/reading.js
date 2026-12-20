@@ -268,7 +268,7 @@
   // Show the floating pill only once the big tabs have scrolled out of view
   const pill = $(".pill");
   new IntersectionObserver(([e]) => pill.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0))
-    .observe($(".intro"));
+    .observe($(".intro-end"));
 
   setList("read");
 })();

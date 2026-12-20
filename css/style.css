@@ -567,3 +567,5 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 /* Home list: name and count only, no description */
 .toc-row.no-desc { grid-template-columns: 70px minmax(0, 1fr) 160px 30px; }
 @media (max-width: 900px) { .toc-row.no-desc { grid-template-columns: 44px minmax(0, 1fr) 24px; } }
+/* "Locked" on the Private row: smaller */
+.toc-row.locked .toc-count { font-size: .55rem; letter-spacing: .1em; }
