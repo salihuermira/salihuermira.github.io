@@ -41,4 +41,24 @@ window.DRINK_BARS = [
     details: { glass: "Chilled coupe", coffee: "Fresh espresso" }, note: "Not too sweet." },
 */
 window.DRINKS = [
+  { drink: "espresso", bar: "Fabelhaft", area: "Kreuzberg",
+    scores: {
+      Me: { glass: 7, ingredients: 7, balance: 8, coffee: 7, foam: 8 },   // price: not known yet
+      Valerie: { glass: 8, ingredients: 9, balance: 10, coffee: 9, foam: 8 },   // price: not known yet
+    } },
+  { drink: "espresso", bar: "Zacharias Tagesbar", area: "Prenzlauer Berg",
+    scores: {
+      Me: { glass: 9.5, ingredients: 9, balance: 9, coffee: 9, foam: 8 },   // price: not known yet
+      Valerie: { glass: 9.5, ingredients: 9, balance: 10, coffee: 9, foam: 8.5 },   // price: not known yet
+    } },
+  { drink: "espresso", bar: "Pinci", area: "Mitte",
+    scores: {
+      Me: { glass: 8, ingredients: 5, balance: 5, coffee: 6, foam: 3 },   // price: not known yet
+      Valerie: { glass: 6, ingredients: 7, balance: 5, coffee: 5, foam: 5 },   // price: not known yet
+    } },
+  { drink: "espresso", bar: "Le Coronarie", area: "Mitte",
+    scores: {
+      Me: { glass: 7, ingredients: 7, balance: 7, coffee: 7, foam: 8 },   // price: not known yet
+      Valerie: { glass: 7.5, ingredients: 8, balance: 7.5, coffee: 8, foam: 6 },   // price: not known yet
+    } },
 ];
