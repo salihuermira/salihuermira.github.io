@@ -79,11 +79,11 @@
     main.innerHTML = `<div class="scans">${J.map((j, i) => `
       <figure class="scan" data-i="${i}" tabindex="0" style="--tilt:${[-1.2, .8, -.4, 1.1, -.9, .5][i % 6]}deg">
         ${j.image ? `<img src="${esc(j.image)}" alt="Journal page, ${esc(j.date)}">` : blank()}
-        <figcaption><span class="meta">${day(j.date)} ${sample(j)}</span>${esc(j.caption.replace(/^Sample: /, ""))}</figcaption>
+        ${j.caption || j.date ? `<figcaption><span class="meta">${day(j.date)} ${sample(j)}</span>${esc((j.caption || "").replace(/^Sample: /, ""))}</figcaption>` : ""}
       </figure>`).join("")}</div>`;
     onPick(".scan", (i) => {
       const j = J[i];
-      open(`<div class="detail-top"><p class="meta">${day(j.date)}</p><h2>${esc(j.caption.replace(/^Sample: /, ""))}</h2></div>
+      open(`${j.caption || j.date ? `<div class="detail-top"><p class="meta">${day(j.date)}</p><h2>${esc((j.caption || "").replace(/^Sample: /, ""))}</h2></div>` : ""}
         <figure class="detail-pic">${j.image ? `<img src="${esc(j.image)}" alt="">` : `<div class="paper big"><span></span></div>`}</figure>
         ${j.transcript ? `<div class="detail-body"><h3>Transcript</h3><p>${esc(j.transcript)}</p></div>` : ""}`);
     });
