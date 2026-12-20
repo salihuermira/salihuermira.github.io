@@ -569,3 +569,24 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 @media (max-width: 900px) { .toc-row.no-desc { grid-template-columns: 44px minmax(0, 1fr) 24px; } }
 /* "Locked" on the Private row: smaller */
 .toc-row.locked .toc-count { font-size: .55rem; letter-spacing: .1em; }
+.empty-note { margin: 10px 0 80px; font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+/* Poster animation: the photo as a vertical strip, a horizontal band, or tucked into a corner */
+.frame img.f-strip, .frame img.f-band, .frame img.f-corner { aspect-ratio: auto; transform: none; }
+.f-strip { top: 0; height: 100%; width: 32%; object-position: 50% 30%; }
+.f-strip.l { left: 6%; }
+.f-strip.r { right: 6%; }
+.f-band { left: 0; width: 100%; height: 46%; object-position: 50% 28%; }
+.f-band.t { top: 0; }
+.f-band.b { bottom: 0; }
+.f-corner { width: 44%; height: 60%; object-position: 50% 30%; }
+.f-corner.tl { top: 0; left: 0; }
+.f-corner.tr { top: 0; right: 0; }
+.f-corner.bl { bottom: 0; left: 0; }
+.f-corner.br { bottom: 0; right: 0; }
+@media (max-width: 760px) {
+  .f-strip { width: 46%; }
+  .f-strip.l { left: 0; } .f-strip.r { right: 0; }
+  .f-band { height: 40%; }
+  .f-corner { width: 64%; height: 46%; }
+}
+.foot-bar a.door { text-decoration: none; color: inherit; border: 0; cursor: text; }

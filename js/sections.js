@@ -25,6 +25,10 @@
     const el = e.target.closest(sel); if (el) fn(+el.dataset.i);
   });
 
+  // A section with nothing in it yet says so, instead of showing an empty grid
+  const LISTS = { built: window.PROJECTS, writing: window.WRITINGS, journal: window.JOURNAL, friends: window.FRIENDS, gallery: window.GALLERY };
+  if (page in LISTS && !(LISTS[page] || []).length) { main.innerHTML = '<p class="empty-note">Nothing here yet.</p>'; return; }
+
   // ---------- Built ----------
   if (page === "built") {
     const P = window.PROJECTS || [];

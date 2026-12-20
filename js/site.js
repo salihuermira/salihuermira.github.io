@@ -16,22 +16,29 @@
     { id: "private", href: "private.html", n: "IX",   name: "Private", desc: "Locked. Only for me." },
   ];
   window.SECTIONS = SECTIONS;
+  // Private stays out of the menu and the home list. The only way in is the © in the footer.
+  const SHOWN = SECTIONS.filter((s) => s.id !== "private");
   const page = document.body.dataset.page;
+
+  // The hidden door: the © in the footer opens Private. It looks like plain text.
+  document.querySelectorAll(".foot-bar span").forEach((el) => {
+    if (el.textContent.trim().startsWith("©")) el.innerHTML = el.innerHTML.replace("©", '<a class="door" href="private.html" aria-label="Private">©</a>');
+  });
 
   // Top nav on every page
   document.querySelectorAll(".site-nav").forEach((nav) => {
-    nav.innerHTML = SECTIONS.map((s) =>
+    nav.innerHTML = SHOWN.map((s) =>
       `<a href="${s.href}"${s.id === page ? ' class="active" aria-current="page"' : ""}>${esc(s.name)}</a>`).join("");
   });
 
   // Home index: one big row per section
   const toc = $("#toc");
   if (toc) {
-    toc.innerHTML = SECTIONS.map((s) => `
-      <a class="toc-row no-desc${s.id === "private" ? " locked" : ""}" href="${s.href}">
+    toc.innerHTML = SHOWN.map((s) => `
+      <a class="toc-row no-desc" href="${s.href}">
         <span class="toc-n">${s.n}</span>
         <span class="toc-name">${esc(s.name)}</span>
-        <span class="toc-count">${s.id === "private" ? "Locked" : ""}</span>
+        <span class="toc-count"></span>
         <span class="toc-arr" aria-hidden="true">→</span>
       </a>`).join("");
   }
@@ -40,15 +47,17 @@
   if (!$("#flip")) return;
   const ME = "images/me-4.jpg";   // one picture, used in every frame
   const pic = (cls) => `<img class="${cls}" src="${ME}" alt="">`;
-  // Each frame: a background tone and the photo in a different crop. No words: just the picture moving.
+  // Each frame: a background tone and the photo in a different place. It swaps between
+  // vertical strips, horizontal bands and the four corners. No words: just the picture moving.
   const FRAMES = [
-    ["blue",  pic("f-tall")],
-    ["dark",  `${pic("f-half")}<div class="f-side blue-bg"></div>`],
-    ["light", pic("f-bleed r")],
-    ["blue",  pic("f-half r")],
-    ["dark",  pic("f-bleed")],
-    ["light", pic("f-tall")],
-    ["blue",  pic("f-half")],
+    ["blue",  pic("f-strip l")],
+    ["dark",  pic("f-band t")],
+    ["light", pic("f-corner br")],
+    ["blue",  pic("f-strip r")],
+    ["dark",  pic("f-band b")],
+    ["light", pic("f-corner tl")],
+    ["blue",  pic("f-corner tr")],
+    ["dark",  pic("f-corner bl")],
   ];
   const flip = $("#flip");
   flip.innerHTML = FRAMES.map(([tone, html]) => `<div class="frame ${tone}">${html}</div>`).join("");
