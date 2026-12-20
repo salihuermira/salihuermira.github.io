@@ -590,3 +590,7 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
   .f-corner { width: 64%; height: 46%; }
 }
 .foot-bar a.door { text-decoration: none; color: inherit; border: 0; cursor: text; }
+/* Middle strip and middle band for the poster animation */
+.f-strip.c { left: 34%; }
+.f-band.m { top: 27%; }
+@media (max-width: 760px) { .f-strip.c { left: 27%; } .f-band.m { top: 30%; } }

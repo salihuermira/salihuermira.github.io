@@ -184,25 +184,10 @@
   }
 
   // ---------- Folding columns ----------
-  const COUNTS = {
-    read: items.filter((r) => r.list === "read").length,
-    want: items.filter((r) => r.list === "want").length,
-    quotes: items.reduce((n, r) => n + (r.highlights || []).length, 0),
-  };
-  const CAPTION = {
-    read: "Books, essays and poems I've finished. Each one says whether I'd hand it to you, and why.",
-    want: "What's waiting: books I mean to get to, kept here so I stop forgetting them.",
-    quotes: "Lines I marked while reading, gathered in one place. Click one to see where it came from.",
-  };
-  // The pull-quote over the Read list: a short line you highlighted
-  const allQuotes = items.flatMap((r) => (r.highlights || []).map((h) => [r, h]));
-  const pullPick = allQuotes.find(([, h]) => /^Instructions for living/.test(h))
-    || allQuotes.filter(([, h]) => h.length > 30 && h.length < 110 && !h.startsWith("…"))[0];
-
   $$(".part").forEach((p) => {
     // A div (not a <button>) so the labels can stick to the top while you scroll past
     p.innerHTML = `<div class="strip" role="button" tabindex="0" aria-label="Open ${p.dataset.name}"><div class="strip-in">
-      <span class="n">Part ${p.dataset.n}</span><span>${p.dataset.name} — ${COUNTS[p.dataset.list]}</span></div></div>`;
+      <span class="n">Part ${p.dataset.n}</span><span>${p.dataset.name}</span></div></div>`;
     const strip = p.querySelector(".strip");
     const open = () => { setList(p.dataset.list); $("#parts").scrollIntoView(); };
     strip.addEventListener("click", open);
@@ -216,11 +201,7 @@
     part.appendChild($("#body"));
     $$(".pill-tab").forEach((x) => x.classList.toggle("active", x.dataset.list === list));
     $("#kicker").textContent = "Part " + part.dataset.n;
-    $("#title").innerHTML = `${esc(part.dataset.name)}<span class="count">${COUNTS[list]}</span>`;
-    $("#caption").textContent = CAPTION[list];
-    const pull = $("#pull");
-    pull.hidden = !(list === "read" && pullPick);
-    if (!pull.hidden) pull.innerHTML = `“${esc(pullPick[1])}”<cite>${esc(pullPick[0].author)}, ${esc(pullPick[0].title)}</cite>`;
+    $("#title").textContent = part.dataset.name;
     fillTags(); render();
   }
   $$(".pill-tab").forEach((b) => b.addEventListener("click", () => {

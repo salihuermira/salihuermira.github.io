@@ -47,17 +47,15 @@
   if (!$("#flip")) return;
   const ME = "images/me-4.jpg";   // one picture, used in every frame
   const pic = (cls) => `<img class="${cls}" src="${ME}" alt="">`;
-  // Each frame: a background tone and the photo in a different place. It swaps between
-  // vertical strips, horizontal bands and the four corners. No words: just the picture moving.
+  // Each frame: a background tone and the photo as a strip, switching between
+  // vertical and horizontal. No words: just the picture moving.
   const FRAMES = [
     ["blue",  pic("f-strip l")],
     ["dark",  pic("f-band t")],
-    ["light", pic("f-corner br")],
-    ["blue",  pic("f-strip r")],
-    ["dark",  pic("f-band b")],
-    ["light", pic("f-corner tl")],
-    ["blue",  pic("f-corner tr")],
-    ["dark",  pic("f-corner bl")],
+    ["light", pic("f-strip c")],
+    ["blue",  pic("f-band m")],
+    ["dark",  pic("f-strip r")],
+    ["light", pic("f-band b")],
   ];
   const flip = $("#flip");
   flip.innerHTML = FRAMES.map(([tone, html]) => `<div class="frame ${tone}">${html}</div>`).join("");
