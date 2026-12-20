@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berlin drinks — Your Name</title>
+  <meta name="description" content="My friends and I are trying bars all over Berlin to find the best espresso martini and the best amaretto sour.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="random">
+  <header class="page-top">
+    <div class="topline">
+      <a class="site-name" href="index.html">Your Name</a>
+      <span class="presents">Your Name presents</span>
+      <nav class="site-nav" aria-label="Sections"></nav>
+    </div>
+    <div class="page-head">
+      <p class="page-n">Random</p>
+      <h1 class="page-title">The best<br>in Berlin.</h1>
+      <p class="page-cap">My friends and I are trying bars all over Berlin to find the best espresso martini and the best amaretto sour.</p>
+    </div>
+  </header>
+  <div class="bar"></div>
+
+  <main class="section">
+    <a class="back" href="random.html">← All random things</a>
+    <div class="d-bars" id="bars"></div>
+    <div class="drinks">
+      <section id="espresso"></section>
+      <section id="amaretto"></section>
+    </div>
+  </main>
+
+  <footer class="foot-bar">
+    <span>© Your Name 2026</span>
+    <a href="index.html">Home</a>
+    <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top</a>
+  </footer>
+
+  <script src="data/drinks.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/drinks.js"></script>
+</body>
+</html>
