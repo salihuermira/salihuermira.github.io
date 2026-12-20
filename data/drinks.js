@@ -61,4 +61,17 @@ window.DRINKS = [
       Me: { glass: 7, ingredients: 7, balance: 7, coffee: 7, foam: 8 },   // price: not known yet
       Valerie: { glass: 7.5, ingredients: 8, balance: 7.5, coffee: 8, foam: 6 },   // price: not known yet
     } },
+  { drink: "amaretto", bar: "Fabelhaft", area: "Kreuzberg",
+    scores: {
+      Me: { glass: 9, ingredients: 9, balance: 8, almond: 8, foam: 9 },   // price: not known yet
+      Valerie: { glass: 9.5, ingredients: 9, balance: 9, almond: 9.5, foam: 9, price: 8 },
+    } },
+  { drink: "amaretto", bar: "Pinci", area: "Mitte",
+    scores: {
+      Me: { glass: 6, ingredients: 7, balance: 5, almond: 7, foam: 6 },   // price: not known yet
+    } },
+  { drink: "amaretto", bar: "Le Coronarie", area: "Mitte",
+    scores: {
+      Me: { glass: 7, ingredients: 8, balance: 8, almond: 8, foam: 6 },   // price: not known yet
+    } },
 ];
