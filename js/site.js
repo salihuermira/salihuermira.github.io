@@ -16,13 +16,13 @@
     { id: "private", href: "private.html", n: "IX",   name: "Private", desc: "Locked. Only for me." },
   ];
   window.SECTIONS = SECTIONS;
-  // Private stays out of the menu and the home list. The only way in is the © in the footer.
+  // Private stays out of the menu and the home list. The only way in is the © line in the footer.
   const SHOWN = SECTIONS.filter((s) => s.id !== "private");
   const page = document.body.dataset.page;
 
-  // The hidden door: the © in the footer opens Private. It looks like plain text.
+  // The hidden door: the whole © line in the footer opens Private. It looks like plain text.
   document.querySelectorAll(".foot-bar span").forEach((el) => {
-    if (el.textContent.trim().startsWith("©")) el.innerHTML = el.innerHTML.replace("©", '<a class="door" href="private.html" aria-label="Private">©</a>');
+    if (el.textContent.trim().startsWith("©")) el.innerHTML = `<a class="door" href="private.html">${el.innerHTML}</a>`;
   });
 
   // Top nav on every page

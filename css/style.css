@@ -585,7 +585,8 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
   .f-band { height: 40%; }
   .f-corner { width: 64%; height: 46%; }
 }
-.foot-bar a.door { text-decoration: none; color: inherit; border: 0; cursor: text; }
+.foot-bar a.door { display: inline-block; padding: 12px 16px 12px 0; margin: -12px 0; color: inherit; cursor: default; }
+.foot-bar a.door:hover { text-decoration: none; }
 /* Middle strip and middle band for the poster animation */
 .f-strip.c { left: 34%; }
 .f-band.m { top: 27%; }
