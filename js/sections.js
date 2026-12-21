@@ -12,7 +12,9 @@
   // A blank stand-in until there is a real picture
   const ph = (label, ratio = 0.8, tone = "") => `<div class="ph ${tone}" style="aspect-ratio:${ratio}"><span>${esc(label)}</span></div>`;
   const paras = (body) => (body || []).map((p) =>
-    p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : p.startsWith("> ") ? `<blockquote>${esc(p.slice(2))}</blockquote>` : `<p>${esc(p)}</p>`).join("");
+    p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : p.startsWith("> ") ? `<blockquote>${esc(p.slice(2))}</blockquote>`
+    : p.startsWith("* ") ? `<ul>${p.split("\n").map((l) => `<li>${esc(l.replace(/^\* /, "")).replace(/-&gt;/g, "→")}</li>`).join("")}</ul>`
+    : p.startsWith("*") ? `<p class="footnote">${esc(p)}</p>` : `<p>${esc(p)}</p>`).join("");
 
   const dlg = $("#detail");
   function open(html) { $("#detail-body").innerHTML = html; dlg.showModal(); }
@@ -60,7 +62,8 @@
           <p class="meta">${day(w.date)} ${sample(w)}</p>
           <h2>${esc(w.title.replace(/^Sample: /, ""))}</h2>
           <p class="dek">${esc(w.dek)}</p>
-          <div class="essay-body">${paras(w.body)}</div>
+          ${w.image && !w.imageSide ? `<figure class="essay-pic"><img src="${esc(w.image)}" alt=""></figure>` : ""}
+          <div class="essay-body">${w.image && w.imageSide ? `<figure class="essay-side"><img src="${esc(w.image)}" alt=""></figure>` : ""}${paras(w.body)}</div>
         </article>`;
         window.scrollTo(0, $(".bar").offsetTop);
       } else {
