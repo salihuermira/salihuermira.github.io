@@ -481,6 +481,7 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
 .about-pic { margin: 0; position: sticky; top: 20px; }
 .about-pic img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.about-pic figcaption { margin-top: 8px; font-family: var(--mono); font-size: .54rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .about-text { max-width: 620px; }
 .about-text p { font-size: 1.2rem; line-height: 1.55; }
 .about-lede { font-size: clamp(1.8rem, 3.4vw, 2.7rem) !important; line-height: 1.1 !important; letter-spacing: -.01em; }
@@ -608,3 +609,9 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 .f-strip.c { left: 34%; }
 .f-band.m { top: 27%; }
 @media (max-width: 760px) { .f-strip.c { left: 27%; } .f-band.m { top: 30%; } }
+
+/* Photo credit on the home poster: small, bottom right of the photo */
+.photo-credit { position: absolute; right: 14px; bottom: 12px; z-index: 4; margin: 0; font-family: var(--mono); font-size: .52rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.photo-credit a, .about-pic figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.photo-credit a:hover, .about-pic figcaption a:hover { color: #fff; }
+.about-pic figcaption a:hover { color: var(--red); }
