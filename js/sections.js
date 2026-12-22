@@ -62,8 +62,8 @@
           ${sample(w) ? `<p class="meta">${sample(w)}</p>` : ""}
           <h2>${esc(w.title.replace(/^Sample: /, ""))}</h2>
           <p class="dek">${esc(w.dek)}</p>
-          ${w.image && !w.imageSide ? `<figure class="essay-pic"><img src="${esc(w.image)}" alt=""></figure>` : ""}
-          <div class="essay-body">${w.image && w.imageSide ? `<figure class="essay-side"><img src="${esc(w.image)}" alt=""></figure>` : ""}${paras(w.body)}</div>
+          ${w.image && !w.imageSide ? `<figure class="essay-pic"><img src="${esc(w.image)}" alt="">${w.imageCaption ? `<figcaption>${esc(w.imageCaption)}</figcaption>` : ""}</figure>` : ""}
+          <div class="essay-body">${w.image && w.imageSide ? `<figure class="essay-side"><img src="${esc(w.image)}" alt="">${w.imageCaption ? `<figcaption>${esc(w.imageCaption)}</figcaption>` : ""}</figure>` : ""}${paras(w.body)}</div>
         </article>`;
         window.scrollTo(0, $(".bar").offsetTop);
       } else {

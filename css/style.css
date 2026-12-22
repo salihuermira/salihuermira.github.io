@@ -430,6 +430,7 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 .essay-pic img { display: block; width: 100%; height: auto; }
 .essay-side { float: left; width: 200px; margin: -16px 32px 20px -40px; }   /* strip edge level with the first line */
 .essay-side img { display: block; width: 100%; height: auto; }
+.essay-side figcaption, .essay-pic figcaption { margin-top: 2px; font-family: var(--mono); font-size: .62rem; line-height: 1.4; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-align: center; }
 @media (max-width: 700px) { .essay-side { width: 38%; margin: calc(7px - 4.75%) 18px 16px 0; } }
 .essay-body blockquote { margin: 1.4em 0; padding-left: 18px; border-left: 2px solid var(--red); font-style: italic; font-size: 1.6rem; line-height: 1.2; }
 
