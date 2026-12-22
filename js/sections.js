@@ -59,7 +59,7 @@
       if (w) {
         main.innerHTML = `<article class="essay">
           <a class="back" href="#">← All writing</a>
-          <p class="meta">${day(w.date)} ${sample(w)}</p>
+          ${sample(w) ? `<p class="meta">${sample(w)}</p>` : ""}
           <h2>${esc(w.title.replace(/^Sample: /, ""))}</h2>
           <p class="dek">${esc(w.dek)}</p>
           ${w.image && !w.imageSide ? `<figure class="essay-pic"><img src="${esc(w.image)}" alt=""></figure>` : ""}
@@ -69,7 +69,6 @@
       } else {
         main.innerHTML = `<ol class="w-list">${W.map((w) => `
           <li><a class="w-row" href="#${esc(w.slug)}">
-            <span class="w-date">${day(w.date)}</span>
             <span class="w-title">${esc(w.title.replace(/^Sample: /, ""))} ${sample(w)}</span>
             <span class="w-dek">${esc(w.dek)}</span>
           </a></li>`).join("")}</ol>`;
