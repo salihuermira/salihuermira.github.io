@@ -49,14 +49,8 @@
         <td>${cell(E, b, "espresso")}</td><td>${cell(A, b, "amaretto")}</td></tr>`).join("")}</tbody>
     </table>`;
 
-  for (const [drink, name] of [["espresso", "Espresso martini"], ["amaretto", "Amaretto sour"]]) {
-    const rows = rank(drink);
-    document.getElementById(drink).innerHTML = `
-      <h2>${name}</h2>
-      <p class="meta">${rows.length ? `${rows.length} ${rows.length === 1 ? "bar" : "bars"} scored` : "No scores yet"}</p>
-      ${(CATS[drink] || []).length ? `<details class="d-how"><summary>How we judge it</summary><ol>${CATS[drink].map((c) =>
-        `<li><b>${esc(c.name)}</b> ${esc(c.what)}</li>`).join("")}</ol></details>` : ""}
-      <ol class="d-list"${rows.length ? "" : " hidden"}>${rows.map((r, i) => `
+  // One ranked bar for one drink; the first is the best so far
+  const row = (r, i) => `
         <li class="d-row${i === 0 ? " best" : ""}">
           <span class="d-rank">${i + 1}</span>
           <div>
@@ -69,6 +63,16 @@
             <p class="d-people">${Object.entries(r.people).map(([who, n]) => `<span>${esc(who)} ${one(avg(n))}</span>`).join("")}</p>
           </div>
           <span class="d-score">${one(r.score)}<small>/10</small></span>
-        </li>`).join("")}</ol>`;
+        </li>`;
+
+  for (const [drink, name] of [["espresso", "Espresso martini"], ["amaretto", "Amaretto sour"]]) {
+    const rows = rank(drink);
+    document.getElementById(drink).innerHTML = `
+      <h2>${name}</h2>
+      <p class="meta">${rows.length ? `${rows.length} ${rows.length === 1 ? "bar" : "bars"} scored` : "No scores yet"}</p>
+      ${(CATS[drink] || []).length ? `<details class="d-how"><summary>How we judge it</summary><ol>${CATS[drink].map((c) =>
+        `<li><b>${esc(c.name)}</b> ${esc(c.what)}</li>`).join("")}</ol></details>` : ""}
+      <ol class="d-list"${rows.length ? "" : " hidden"}>${rows.slice(0, 3).map(row).join("")}</ol>
+      ${rows.length > 3 ? `<details class="d-more"><summary>More bars</summary><ol class="d-list">${rows.slice(3).map((r, i) => row(r, i + 3)).join("")}</ol></details>` : ""}`;
   }
 })();
