@@ -425,6 +425,9 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 .essay-body ul { margin: 0 0 1.3em; padding-left: 1.2em; }
 .essay-body li { font-size: 1.2rem; line-height: 1.5; margin-bottom: .45em; }
 .essay-body li::marker { color: var(--red); }
+.essay-elsewhere { clear: both; margin: 3em 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+.essay-elsewhere a { color: var(--red); text-decoration: none; }
+.essay-elsewhere a:hover { text-decoration: underline; }
 .essay-body .footnote { margin-top: 2.4em; padding-top: 14px; border-top: 1px solid var(--rule); font-size: .95rem; color: var(--muted); }
 .essay-pic { margin: 0 0 34px; }
 .essay-pic img { display: block; width: 100%; height: auto; }

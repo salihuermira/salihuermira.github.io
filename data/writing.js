@@ -1,6 +1,7 @@
 /* Writing. 
    Fields: slug (short, used in the link), title, date (YYYY-MM-DD), dek (one-line summary), tags,
    image (optional picture shown under the subtitle; add imageSide: true for a tall one beside the opening text; imageCaption is a small line under it),
+   substack (optional link to the same piece on Substack, shown at the end so readers can like, comment and share there),
    body: paragraphs; a paragraph starting with "## " becomes a subheading, one starting with "> " a quote,
    lines starting with "* " a bullet list, and one starting with "*" and no space a footnote.
    sample (remove when it's real). */
@@ -13,6 +14,7 @@ window.WRITINGS = [
     "image": "images/writing/chalk-photobooth.jpg",
     "imageSide": true,
     "imageCaption": "Drita’s first time in a photo booth",
+    "substack": "https://ermirasalihu.substack.com/p/we-dont-even-use-chalk-anymore",
     "body": [
       "My mom’s name means “light” in English, and for the most part it suits her. She's someone who wakes up excited about life (jumps out of bed in the morning type of excited). She teaches chemistry at the local medical school and loves all of it: the work, the students, the act of teaching. I don’t always share her appetite for life, and I have to remind myself that she has it.",
       "When she visited a few weeks ago, we began where we like to begin, with her job: the generations she’s taught, and her conviction that a good education is how the future gets decided. Then, slowly, we came to mine. Some months I arrive elated, others I am running entirely on existential dread. She has never quite understood what I do, and since AI took over my work (and my life), she understands it even less. To her it is mostly strange videos that drift across her feed.",
