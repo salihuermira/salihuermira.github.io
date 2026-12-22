@@ -22,6 +22,15 @@
   // The tab title is set here, not in the HTML, so link previews in messaging apps show no title.
   if (document.body.dataset.title) document.title = document.body.dataset.title;
 
+  // Draft strip across the top of every page. Set DRAFT to false when the site is finished.
+  const DRAFT = true;
+  if (DRAFT) {
+    const strip = document.createElement("div");
+    strip.className = "draft-strip";
+    strip.innerHTML = `<span class="dot" aria-hidden="true">●</span>Draft — still being built`;
+    document.body.prepend(strip);
+  }
+
   // Tab icon: one of five willows (from the Journal drawing), picked at random per visit
   // and kept while the visitor moves between pages. favicon.ico is the fallback.
   try {

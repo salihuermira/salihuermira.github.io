@@ -26,6 +26,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--s
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 
+/* Draft strip (added by site.js on every page) */
+.draft-strip { background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; text-align: center; padding: 6px 12px; }
+.draft-strip .dot { color: var(--red); margin-right: .9em; }
+
 /* ---------- Blue poster ---------- */
 .poster {
   position: relative; min-height: max(600px, 94vh); overflow: hidden;
