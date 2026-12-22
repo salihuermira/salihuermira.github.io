@@ -7,7 +7,7 @@
 window.WRITINGS = [
   {
     "slug": "we-dont-even-use-chalk",
-    "title": "But we don't even use chalk anymore",
+    "title": "We don't even use chalk anymore",
     "date": "2026-12-22",
     "dek": "What do you tell your mother about a future you can't explain yourself?",
     "image": "images/writing/chalk-photobooth.jpg",

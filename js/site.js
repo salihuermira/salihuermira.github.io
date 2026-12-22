@@ -19,6 +19,8 @@
   // Private stays out of the menu and the home list. The only way in is the © line in the footer.
   const SHOWN = SECTIONS.filter((s) => s.id !== "private");
   const page = document.body.dataset.page;
+  // The tab title is set here, not in the HTML, so link previews in messaging apps show no title.
+  if (document.body.dataset.title) document.title = document.body.dataset.title;
 
   // The hidden door: the whole © line in the footer opens Private. It looks like plain text.
   document.querySelectorAll(".foot-bar span").forEach((el) => {
