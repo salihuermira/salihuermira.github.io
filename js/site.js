@@ -6,18 +6,19 @@
   // Add, rename or reorder sections here; the nav and the home index follow.
   const SECTIONS = [
     { id: "reading", href: "reading.html", n: "I",    name: "Reading", desc: "Books, essays and poems, and the lines I kept." },
-    { id: "built",   href: "built.html",   n: "II",   name: "Built",   desc: "Things I made on my own time." },
+    { hidden: true, id: "built",   href: "built.html",   n: "II",   name: "Built",   desc: "Things I made on my own time." },
     { id: "writing", href: "writing.html", n: "III",  name: "Writing", desc: "Essays and notes in my own words." },
     { id: "journal", href: "journal.html", n: "IV",   name: "Journal", desc: "Pages scanned from my notebooks." },
-    { id: "friends", href: "friends.html", n: "V",    name: "Friends", desc: "Work by people I love, and how to reach them." },
-    { id: "gallery", href: "gallery.html", n: "VI",   name: "Gallery", desc: "Photographs I took, and paintings." },
+    { hidden: true, id: "friends", href: "friends.html", n: "V",    name: "Friends", desc: "Work by people I love, and how to reach them." },
+    { hidden: true, id: "gallery", href: "gallery.html", n: "VI",   name: "Gallery", desc: "Photographs I took, and paintings." },
     { id: "random",  href: "random.html",  n: "VII",  name: "Random",  desc: "Things that don't fit anywhere else." },
     { id: "about",   href: "about.html",   n: "VIII", name: "About",   desc: "Who I am, and how to reach me." },
     { id: "private", href: "private.html", n: "IX",   name: "Private", desc: "Locked. Only for me." },
   ];
   window.SECTIONS = SECTIONS;
   // Private stays out of the menu and the home list. The only way in is the © line in the footer.
-  const SHOWN = SECTIONS.filter((s) => s.id !== "private");
+  // Sections marked hidden: true are also left out (for now); their pages still open by direct link.
+  const SHOWN = SECTIONS.filter((s) => s.id !== "private" && !s.hidden);
   const page = document.body.dataset.page;
   // The tab title is set here, not in the HTML, so link previews in messaging apps show no title.
   if (document.body.dataset.title) document.title = document.body.dataset.title;
