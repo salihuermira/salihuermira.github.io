@@ -11,10 +11,15 @@
     `<a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)} ↗</a>`).join("");
   // A blank stand-in until there is a real picture
   const ph = (label, ratio = 0.8, tone = "") => `<div class="ph ${tone}" style="aspect-ratio:${ratio}"><span>${esc(label)}</span></div>`;
+  // [words](link) and _words_ inside a paragraph; links to other sites open in a new tab
+  const rich = (t) => esc(t)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, w, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${w}</a>`)
+    .replace(/(^|[\s(])_([^_]+)_(?=$|[\s).,;:!?])/g, "$1<em>$2</em>");
   const paras = (body) => (body || []).map((p) =>
+    p.image ? `<figure class="essay-inline"><img src="${esc(p.image)}" alt="">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>` :
     p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : p.startsWith("> ") ? `<blockquote>${esc(p.slice(2))}</blockquote>`
     : p.startsWith("* ") ? `<ul>${p.split("\n").map((l) => `<li>${esc(l.replace(/^\* /, "")).replace(/-&gt;/g, "→")}</li>`).join("")}</ul>`
-    : p.startsWith("*") ? `<p class="footnote">${esc(p)}</p>` : `<p>${esc(p)}</p>`).join("");
+    : p.startsWith("*") ? `<p class="footnote">${esc(p)}</p>` : `<p>${rich(p)}</p>`).join("");
 
   const dlg = $("#detail");
   function open(html) { $("#detail-body").innerHTML = html; dlg.showModal(); }

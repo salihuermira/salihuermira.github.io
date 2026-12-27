@@ -429,6 +429,11 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 .essay-body ul { margin: 0 0 1.3em; padding-left: 1.2em; }
 .essay-body li { font-size: 1.2rem; line-height: 1.5; margin-bottom: .45em; }
 .essay-body li::marker { color: var(--red); }
+.essay-inline { margin: 2.2em 0; }
+.essay-inline img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }   /* white backgrounds melt into the page */
+.essay-inline figcaption { margin-top: 12px; }
+.essay-body p a { color: inherit; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.essay-body p a:hover { color: var(--red); }
 .essay-mark { clear: both; display: block; width: 72px; height: auto; margin: 3em auto 0; }   /* red willow sign-off */
 .essay-elsewhere { clear: both; margin: 3em 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
 .essay-elsewhere a { color: var(--red); text-decoration: none; }
@@ -438,7 +443,7 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 .essay-pic img { display: block; width: 100%; height: auto; }
 .essay-side { float: left; width: 200px; margin: -16px 32px 20px -40px; }   /* strip edge level with the first line */
 .essay-side img { display: block; width: 100%; height: auto; }
-.essay-side figcaption, .essay-pic figcaption { margin-top: 2px; font-family: var(--mono); font-size: .62rem; line-height: 1.4; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-align: center; }
+.essay-side figcaption, .essay-pic figcaption, .essay-inline figcaption { margin-top: 2px; font-family: var(--mono); font-size: .62rem; line-height: 1.4; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-align: center; }
 @media (max-width: 700px) { .essay-side { width: 38%; margin: calc(7px - 4.75%) 18px 16px 0; } }
 .essay-body blockquote { margin: 1.4em 0; padding-left: 18px; border-left: 2px solid var(--red); font-style: italic; font-size: 1.6rem; line-height: 1.2; }
 
