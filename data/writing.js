@@ -13,6 +13,7 @@ window.WRITINGS = [
     "title": "Ignorance isn’t bliss",
     "date": "2026-12-28",
     "dek": "On intellectual insecurity and the curse of knowing",
+    "substack": "https://ermirasalihu.substack.com/p/ignorance-isnt-bliss",
     "body": [
       "> I still remember those years as the most thrilling of my life. It’s hard to admit it openly before others, but all that time, as we were building humanity’s deadliest weapon, we couldn’t stop kidding around, almost as if we couldn’t help ourselves. We all kept cracking jokes.",
       "- Benjamín Labatut, The MANIAC",
