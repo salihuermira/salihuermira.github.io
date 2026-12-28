@@ -187,7 +187,7 @@
   $$(".part").forEach((p) => {
     // A div (not a <button>) so the labels can stick to the top while you scroll past
     p.innerHTML = `<div class="strip" role="button" tabindex="0" aria-label="Open ${p.dataset.name}"><div class="strip-in">
-      <span class="n">Part ${p.dataset.n}</span><span>${p.dataset.name}</span></div></div>`;
+      <span>${p.dataset.name}</span></div></div>`;
     const strip = p.querySelector(".strip");
     const open = () => { setList(p.dataset.list); $("#parts").scrollIntoView(); };
     strip.addEventListener("click", open);
@@ -200,7 +200,6 @@
     $$(".part").forEach((p) => p.classList.toggle("open", p === part));
     part.appendChild($("#body"));
     $$(".pill-tab").forEach((x) => x.classList.toggle("active", x.dataset.list === list));
-    $("#kicker").textContent = "Part " + part.dataset.n;
     $("#title").textContent = part.dataset.name;
     fillTags(); render();
   }
