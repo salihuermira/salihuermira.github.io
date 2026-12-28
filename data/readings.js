@@ -17,6 +17,39 @@
 window.READINGS = [
   {
     "type": "book",
+    "title": "The Femtech Revolution",
+    "author": "Bethany Corbin",
+    "subtitle": "Harnessing Technology to Supercharge Women's Healthcare",
+    "url": "https://www.goodreads.com/book/show/219973547",
+    "tags": [],
+    "dateRead": "2026-12-28",
+    "recommend": null,
+    "why": "",
+    "source": "Goodreads"
+  },
+  {
+    "type": "book",
+    "title": "The MANIAC",
+    "author": "Benjamín Labatut",
+    "url": "https://www.goodreads.com/book/show/75665931",
+    "tags": [],
+    "dateRead": "2026-12-26",
+    "recommend": null,
+    "why": "",
+    "source": "Goodreads"
+  },
+  {
+    "type": "book",
+    "title": "The Freedom to Be Free",
+    "author": "Hannah Arendt",
+    "url": "https://www.goodreads.com/book/show/56466514",
+    "tags": [],
+    "recommend": null,
+    "why": "",
+    "source": "Goodreads"
+  },
+  {
+    "type": "book",
     "title": "Half of a Yellow Sun",
     "author": "Chimamanda Ngozi Adichie",
     "url": "https://www.goodreads.com/book/show/18749.Half_of_a_Yellow_Sun",
