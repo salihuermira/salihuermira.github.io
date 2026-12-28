@@ -637,7 +637,7 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 /* Two black-and-white photos side by side (About) */
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .pair figure { margin: 0; }
-.pair figcaption { text-align: right; }
+.pair figure + figure figcaption { text-align: right; }
 .pair img { display: block; width: 100%; object-fit: cover; }
 .pair-about { padding: 0 24px 60px; }
 .pair-about img { aspect-ratio: 4 / 5; object-position: 50% 62%; }
