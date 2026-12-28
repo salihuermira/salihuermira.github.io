@@ -5,15 +5,15 @@
 
   // Add, rename or reorder sections here; the nav and the home index follow.
   const SECTIONS = [
-    { id: "reading", href: "reading.html", n: "I",    name: "Reading", desc: "Books, essays and poems, and the lines I kept." },
-    { hidden: true, id: "built",   href: "built.html",   n: "II",   name: "Built",   desc: "Things I made on my own time." },
-    { id: "writing", href: "writing.html", n: "III",  name: "Writing", desc: "Essays and notes in my own words." },
-    { id: "journal", href: "journal.html", n: "IV",   name: "Journal", desc: "Pages scanned from my notebooks." },
-    { hidden: true, id: "friends", href: "friends.html", n: "V",    name: "Friends", desc: "Work by people I love, and how to reach them." },
-    { hidden: true, id: "gallery", href: "gallery.html", n: "VI",   name: "Gallery", desc: "Photographs I took, and paintings." },
-    { id: "random",  href: "random.html",  n: "VII",  name: "Random",  desc: "Things that don't fit anywhere else." },
-    { id: "about",   href: "about.html",   n: "VIII", name: "About",   desc: "Who I am, and how to reach me." },
-    { id: "private", href: "private.html", n: "IX",   name: "Private", desc: "Locked. Only for me." },
+    { id: "reading", href: "reading.html", name: "Reading", desc: "Books, essays and poems, and the lines I kept." },
+    { hidden: true, id: "built",   href: "built.html", name: "Built",   desc: "Things I made on my own time." },
+    { id: "writing", href: "writing.html", name: "Writing", desc: "Essays and notes in my own words." },
+    { id: "journal", href: "journal.html", name: "Journal", desc: "Pages scanned from my notebooks." },
+    { hidden: true, id: "friends", href: "friends.html", name: "Friends", desc: "Work by people I love, and how to reach them." },
+    { hidden: true, id: "gallery", href: "gallery.html", name: "Gallery", desc: "Photographs I took, and paintings." },
+    { id: "random",  href: "random.html", name: "Random",  desc: "Things that don't fit anywhere else." },
+    { id: "about",   href: "about.html", name: "About",   desc: "Who I am, and how to reach me." },
+    { id: "private", href: "private.html", name: "Private", desc: "Locked. Only for me." },
   ];
   window.SECTIONS = SECTIONS;
   // Private stays out of the menu and the home list. The only way in is the © line in the footer.
@@ -58,9 +58,7 @@
   if (toc) {
     toc.innerHTML = SHOWN.map((s) => `
       <a class="toc-row no-desc" href="${s.href}">
-        <span class="toc-n">${s.n}</span>
         <span class="toc-name">${esc(s.name)}</span>
-        <span class="toc-count"></span>
         <span class="toc-arr" aria-hidden="true">→</span>
       </a>`).join("");
   }

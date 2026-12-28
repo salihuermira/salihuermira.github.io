@@ -594,9 +594,11 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 .scan > img { width: 100%; transform: none; box-shadow: none; }
 .scan:hover > img { transform: none; filter: brightness(.94); }
 .scan figcaption { margin: 10px 0 30px; }
-/* Home list: name and count only, no description */
-.toc-row.no-desc { grid-template-columns: 70px minmax(0, 1fr) 160px 30px; }
-@media (max-width: 900px) { .toc-row.no-desc { grid-template-columns: 44px minmax(0, 1fr) 24px; } }
+/* Home list: just the name and the arrow */
+.toc-row.no-desc { grid-template-columns: minmax(0, 1fr) 30px; padding-left: 0; }
+.toc-row.no-desc .toc-arr { grid-column: 2; }
+.toc-row.no-desc:hover, .toc-row.no-desc:focus-visible { padding-left: 12px; }
+.toc-row.no-desc { transition: background .15s, color .15s, padding .15s; }
 /* "Locked" on the Private row: smaller */
 .toc-row.locked .toc-count { font-size: .55rem; letter-spacing: .1em; }
 .empty-note { margin: 10px 0 80px; font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
