@@ -72,7 +72,7 @@
           <img class="essay-mark" src="images/icon/willow-mark.png" alt="" width="304" height="400">
           ${w.substack ? `<p class="essay-elsewhere"><a href="${esc(w.substack)}">Tell me what you think →</a></p>` : ""}
         </article>`;
-        window.scrollTo(0, $(".bar").offsetTop);
+        window.scrollTo(0, $(".page-top").offsetTop + $(".page-top").offsetHeight);
       } else {
         main.innerHTML = `<ol class="w-list">${W.map((w) => `
           <li><a class="w-row" href="#${esc(w.slug)}">
