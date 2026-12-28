@@ -642,3 +642,8 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 .pair-about { padding: 0 24px 60px; }
 .pair-about img { aspect-ratio: 4 / 5; object-position: 50% 62%; }
 @media (max-width: 700px) { .pair { gap: 6px; } .pair-about { padding: 0 14px 50px; } }
+
+/* About text */
+.about-text p { margin: 0 0 1em; }
+.about-text p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.about-text p a:hover { color: var(--main); }
