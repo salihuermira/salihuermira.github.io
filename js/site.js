@@ -32,15 +32,10 @@
     document.body.prepend(strip);
   }
 
-  // Tab icon: one of five willows (from the Journal drawing), picked at random per visit
-  // and kept while the visitor moves between pages. favicon.ico is the fallback.
-  try {
-    let w = sessionStorage.getItem("willow");
-    if (!w) { w = String(1 + Math.floor(Math.random() * 5)); sessionStorage.setItem("willow", w); }
-    const icon = document.createElement("link");
-    icon.rel = "icon"; icon.type = "image/png"; icon.href = "images/icon/willow-" + w + ".png";
-    document.head.appendChild(icon);
-  } catch (e) {}
+  // Tab icon: always the black willow (from the Journal drawing). favicon.ico is the same one, as the fallback.
+  const icon = document.createElement("link");
+  icon.rel = "icon"; icon.type = "image/png"; icon.href = "images/icon/willow-2.png";
+  document.head.appendChild(icon);
 
   // The hidden door: the whole © line in the footer opens Private. It looks like plain text.
   document.querySelectorAll(".foot-bar span").forEach((el) => {
