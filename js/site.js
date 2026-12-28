@@ -28,7 +28,7 @@
   if (DRAFT) {
     const strip = document.createElement("div");
     strip.className = "draft-strip";
-    strip.innerHTML = `<span class="dot" aria-hidden="true">●</span>Draft — still being built`;
+    strip.innerHTML = `<span class="dot" aria-hidden="true">●</span>Draft`;
     document.body.prepend(strip);
   }
 
