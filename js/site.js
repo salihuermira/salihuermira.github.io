@@ -58,9 +58,19 @@
       </a>`).join("");
   }
 
+  // ---------- Pictures fade in when they are ready, instead of popping in ----------
+  const fadeIn = () => document.querySelectorAll("main img, .pair img").forEach((img) => {
+    if (img.complete) return;
+    img.classList.add("waiting");
+    const done = () => img.classList.remove("waiting");
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  });
+  document.addEventListener("DOMContentLoaded", fadeIn);
+
   // ---------- Poster animation: plays once on hover (tap on phones), never loops ----------
   if (!$("#flip")) return;
-  const ME = "images/me-4.jpg";   // one picture, used in every frame
+  const ME = "images/me-4.webp";   // one picture, used in every frame
   const pic = (cls) => `<img class="${cls}" src="${ME}" alt="">`;
   // Each frame: a background tone and the photo as a strip, switching between
   // vertical and horizontal. No words: just the picture moving.

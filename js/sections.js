@@ -9,6 +9,8 @@
   const sample = (x) => (x.sample ? '<span class="sample-tag">Sample</span>' : "");
   const links = (arr) => (arr || []).map((l) =>
     `<a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}>${esc(l.label)} ↗</a>`).join("");
+  // width and height, so the space is kept while a picture loads
+  const wh = (x) => x.size ? ` width="${x.size[0]}" height="${x.size[1]}"` : "";
   // A blank stand-in until there is a real picture
   const ph = (label, ratio = 0.8, tone = "") => `<div class="ph ${tone}" style="aspect-ratio:${ratio}"><span>${esc(label)}</span></div>`;
   // [words](link) and _words_ inside a paragraph; links to other sites open in a new tab
@@ -16,7 +18,7 @@
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, w, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${w}</a>`)
     .replace(/(^|[\s(])_([^_]+)_(?=$|[\s).,;:!?])/g, "$1<em>$2</em>");
   const paras = (body) => (body || []).map((p) =>
-    p.image ? `<figure class="essay-inline"><img src="${esc(p.image)}" alt="">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>` :
+    p.image ? `<figure class="essay-inline"><img src="${esc(p.image)}" alt=""${wh(p)}>${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>` :
     p.startsWith("## ") ? `<h3>${esc(p.slice(3))}</h3>` : p.startsWith("> ") ? `<blockquote>${esc(p.slice(2))}</blockquote>`
     : p.startsWith("* ") ? `<ul>${p.split("\n").map((l) => `<li>${esc(l.replace(/^\* /, "")).replace(/-&gt;/g, "→")}</li>`).join("")}</ul>`
     : p.startsWith("*") ? `<p class="footnote">${esc(p)}</p>` : `<p>${rich(p)}</p>`).join("");
@@ -67,8 +69,8 @@
           ${sample(w) ? `<p class="meta">${sample(w)}</p>` : ""}
           <h2>${esc(w.title.replace(/^Sample: /, ""))}</h2>
           <p class="dek">${esc(w.dek)}</p>
-          ${w.image && !w.imageSide ? `<figure class="essay-pic"><img src="${esc(w.image)}" alt="">${w.imageCaption ? `<figcaption>${esc(w.imageCaption)}</figcaption>` : ""}</figure>` : ""}
-          <div class="essay-body">${w.image && w.imageSide ? `<figure class="essay-side"><img src="${esc(w.image)}" alt="">${w.imageCaption ? `<figcaption>${esc(w.imageCaption)}</figcaption>` : ""}</figure>` : ""}${paras(w.body)}</div>
+          ${w.image && !w.imageSide ? `<figure class="essay-pic"><img src="${esc(w.image)}" alt=""${wh(w)}>${w.imageCaption ? `<figcaption>${esc(w.imageCaption)}</figcaption>` : ""}</figure>` : ""}
+          <div class="essay-body">${w.image && w.imageSide ? `<figure class="essay-side"><img src="${esc(w.image)}" alt=""${wh(w)}>${w.imageCaption ? `<figcaption>${esc(w.imageCaption)}</figcaption>` : ""}</figure>` : ""}${paras(w.body)}</div>
           <img class="essay-mark" src="images/icon/willow-mark.png" alt="" width="304" height="400">
           ${w.substack ? `<p class="essay-elsewhere"><a href="${esc(w.substack)}">Tell me what you think →</a></p>` : ""}
         </article>`;
@@ -91,7 +93,7 @@
     const blank = () => `<div class="paper"><span></span></div>`;
     main.innerHTML = `<div class="scans">${J.map((j, i) => `
       <figure class="scan" data-i="${i}" tabindex="0" style="--tilt:${[-1.2, .8, -.4, 1.1, -.9, .5][i % 6]}deg">
-        ${j.image ? `<img src="${esc(j.image)}" alt="Journal page, ${esc(j.date)}">` : blank()}
+        ${j.image ? `<img src="${esc(j.image)}" alt="Journal page, ${esc(j.date)}"${wh(j)}>` : blank()}
         ${j.caption || j.date ? `<figcaption><span class="meta">${day(j.date)} ${sample(j)}</span>${esc((j.caption || "").replace(/^Sample: /, ""))}</figcaption>` : ""}
       </figure>`).join("")}</div>`;
     onPick(".scan", (i) => {

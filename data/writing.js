@@ -20,7 +20,8 @@ window.WRITINGS = [
       "I’ve always had this unfathomable tyranny over my identity. I’ve spent years reading about the individual, about oneself, oftentimes, being led to very ambiguous spaces, more so, confusing ones. Most recently, I’ve been referring to myself as a techno-optimist, with some moral blindness. On some days I call it a balance of terror: I’m currently unaware of what I might excuse on this technology’s behalf, and the moral and ethical sacrifices that could come as a result.",
       "My curse of knowing is that I’ve seen what AI can do, and what could be possible, so choosing not to pursue it no longer feels like an option. There is a magic to it.",
       {
-        "image": "images/writing/ignorance-4am.jpg",
+        "image": "images/writing/ignorance-4am.webp",
+        "size": [735, 496],
         "caption": "replace 4am with 2am for me on some nights where uninterrupted sleep feels like something only others get to enjoy. Meme artist unknown"
       },
       "Regret isn’t something I like to associate myself with as it tends to cast a shadow over a lifelong learning journey we all find ourselves in, but it’s the closest feeling I had when it came to the exit economics of that year: what I walked out with didn’t feel real. What that year meant was limiting exposure to the outside world, pumping up my hothouse of a brain, building a mental toolkit, that it turns out, wasn’t being pressure-tested, somehow trying to put together my disintegrating body, and halting my exponentially decaying sense of intellectualism. All of this, while also working on my intuition (?!). One could simply say I was practicing my birthright, but since then [I’ve learned that’s not how you do it](writing.html#we-dont-even-use-chalk), and that things expire. I’ve also learned extended hermiting feeds one of my biggest fears: _losing my mind_ (I might write on this later as I start to get over the fear of bringing up this fear itself:) ). That said, I now take those thoughts, and put them to practice as some sort of dignified human activity (in addition to my persistent drive to stay ahead of an _induced_ cognitive decline).",
@@ -28,6 +29,7 @@ window.WRITINGS = [
       "I’ll be damned if I knew, a few years back, when I had the most emotionally heavy decline in my sense of self, that the most beautiful combination of reading (about the world) and writing (about my thoughts of the world) would be something resembling salvation (maybe refuge?), or at the very least, it would’ve planted a tiny seed that would’ve sprouted and saved parts of my soul. This gratifying hunger for more, for understanding, for learning, is one of the most responsive avenues for meeting my intellectual ambitions and therefore, no longer infantilizing my own brain (sometimes out of spite at the risk of thinking on territory that’s very much exhausted, other times, out of insecurity at the risk of banality).",
       {
         "image": "images/writing/ignorance-figures.png",
+        "size": [1456, 715],
         "caption": "The same hunger that saved me is also the thing that can run away with me."
       },
       "On me labeling myself as a techno-optimist: more than before, reading has pushed me towards seeing into the heart of things. For me, this process can swiftly take the shape of gluttony as the thing that mainly drives it is this concern over people who have unquestionable faith in the logic of seeing AI in such a binary way (evil or good), so then I use reading as the edge to overconsumption. I also use it as a litmus test of my own interest in the field.",
@@ -43,7 +45,8 @@ window.WRITINGS = [
     "title": "We don't even use chalk anymore",
     "date": "2026-12-22",
     "dek": "What do you tell your mother about a future you can't explain yourself?",
-    "image": "images/writing/chalk-photobooth.jpg",
+    "image": "images/writing/chalk-photobooth.webp",
+    "size": [880, 3540],
     "imageSide": true,
     "imageCaption": "Drita’s first time in a photo booth",
     "substack": "https://ermirasalihu.substack.com/p/we-dont-even-use-chalk-anymore",
