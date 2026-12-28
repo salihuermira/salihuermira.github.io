@@ -35,6 +35,9 @@
   function card(r, i) {
     const blurb = r.list === "read" ? r.why : r.wantNote;
     const rec = recText(r);
+    // Books are the norm, so only other kinds get a label
+    const label = [r.type === "book" ? "" : esc(TYPE_LABEL[r.type] || r.type),
+      rec ? `<span class="${r.recommend ? "yes" : ""}">${rec}</span>` : ""].filter(Boolean).join(" · ");
     return `<button class="card t-${esc(r.type)}${r.recommend === false ? " is-no" : ""}" data-i="${i}">
       <div class="cell">
         ${r.image ? `<img class="pic" src="${esc(r.image)}" alt="" loading="lazy">` : ""}
@@ -43,10 +46,7 @@
           <p class="author">${esc(r.author)}</p>
         </div>
         ${blurb ? `<p class="why">${esc(blurb)}</p>` : ""}
-        <div class="foot">
-          <span class="label">${[r.type === "book" ? "" : esc(TYPE_LABEL[r.type] || r.type), rec ? `<span class="${r.recommend ? "yes" : ""}">${rec}</span>` : ""].filter(Boolean).join(" · ")}</span>
-          <span class="arrow" aria-hidden="true">↘</span>
-        </div>
+        ${label ? `<span class="label">${label}</span>` : ""}
       </div>
     </button>`;
   }
@@ -89,7 +89,6 @@
     if (rec) sections.push(`<h3>Would I recommend it?</h3><p class="rec${r.recommend ? " yes" : ""}">${rec}</p>${r.why ? `<p>${esc(r.why)}</p>` : ""}`);
     if (r.list === "want" && r.wantNote) sections.push(`<h3>Why it's on my list</h3><p>${esc(r.wantNote)}</p>`);
     if (r.notes) sections.push(`<h3>Notes</h3><p>${esc(r.notes)}</p>`);
-    if (hasQuotes(r)) sections.push(`<h3>Highlights</h3>${r.highlights.map((h) => `<blockquote>${esc(h)}</blockquote>`).join("")}`);
     if (r.url) sections.push(`<h3>Link</h3><p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></p>`);
     if (r.tags && r.tags.length) sections.push(`<div class="tags">${r.tags.map((t) => `<span>#${esc(t)}</span>`).join("")}</div>`);
 
