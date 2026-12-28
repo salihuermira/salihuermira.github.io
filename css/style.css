@@ -156,6 +156,9 @@ body[data-page="reading"] .grid { flex: 1 0 auto; }
   display: flex; justify-content: space-between; gap: 16px; padding: 10px 24px 14px;
   font-family: var(--text); font-size: var(--small);
 }
+/* Always at the bottom: of the window on short pages, of the page on long ones */
+body { min-height: 100vh; min-height: 100dvh; }
+.foot-bar { position: sticky; top: 100vh; }
 .foot-bar a { text-decoration: none; }
 .foot-bar a:hover { text-decoration: underline; }
 
