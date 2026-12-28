@@ -13,7 +13,7 @@
   --text: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;   /* everything else */
 
   /* Three sizes: titles, reading text (17px, set on body) and small details */
-  --title: clamp(1.45rem, 2.5vw, 2.1rem);
+  --title: clamp(1.2rem, 1.7vw, 1.4rem);
   --small: .88rem;
 }
 
@@ -302,9 +302,9 @@ dialog .rec.yes { color: var(--red); }
 }
 .toc-row:hover, .toc-row:focus-visible { background: var(--main); color: #fff; outline: none; padding-left: 12px; }
 .toc-name { font-family: var(--text); font-size: var(--title); line-height: 1.2; }
-.toc-desc { font-size: 1.05rem; line-height: 1.3; }
+.toc-desc { font-size: .95rem; line-height: 1.3; }
 .toc-count { font-family: var(--text); font-size: var(--small); text-align: right; }
-.toc-arr { font-family: var(--text); font-size: 1.2rem; text-align: right; }
+.toc-arr { font-family: var(--text); font-size: 1rem; text-align: right; }
 .toc-row.locked .toc-count { color: var(--red); }
 .toc-row.locked:hover .toc-count { color: #fff; }
 
@@ -327,12 +327,12 @@ dialog .rec.yes { color: var(--red); }
 .essay { max-width: 680px; margin: 0 auto; }
 .essay .back { font-family: var(--text); font-size: var(--small); text-decoration: none; }
 .essay .meta { margin-top: 36px; }
-.essay h2 { margin: 36px 0 12px; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 400; line-height: 1.05; letter-spacing: -.01em; }
-.essay .dek { margin: 0 0 72px; font-style: italic; font-size: 1.3rem; line-height: 1.3; color: var(--muted); }
-.essay-body p { font-size: 1.2rem; line-height: 1.6; margin: 0 0 1.1em; }
+.essay h2 { margin: 36px 0 12px; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 400; line-height: 1.12; letter-spacing: -.01em; }
+.essay .dek { margin: 0 0 48px; font-style: italic; font-size: 1.05rem; line-height: 1.3; color: var(--muted); }
+.essay-body p { font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.1em; }
 .essay-body h3 { margin: 1.8em 0 .6em; font-family: var(--text); font-size: 1.15rem; }
 .essay-body ul { margin: 0 0 1.3em; padding-left: 1.2em; }
-.essay-body li { font-size: 1.2rem; line-height: 1.5; margin-bottom: .45em; }
+.essay-body li { font-size: 1.05rem; line-height: 1.5; margin-bottom: .45em; }
 .essay-body li::marker { color: var(--red); }
 .essay-inline { margin: 2.2em 0; }
 .essay-inline img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }   /* white backgrounds melt into the page */
@@ -350,7 +350,7 @@ dialog .rec.yes { color: var(--red); }
 .essay-side img { display: block; width: 100%; height: auto; }
 .essay-side figcaption, .essay-pic figcaption, .essay-inline figcaption { margin-top: 2px; font-family: var(--text); font-size: var(--small); line-height: 1.4; color: var(--muted); text-align: center; }
 @media (max-width: 700px) { .essay-side { width: 38%; margin: calc(7px - 4.75%) 18px 16px 0; } }
-.essay-body blockquote { margin: 1.4em 0; padding-left: 18px; border-left: 2px solid var(--red); font-style: italic; font-size: 1.2rem; line-height: 1.45; }
+.essay-body blockquote { margin: 1.4em 0; padding-left: 18px; border-left: 2px solid var(--red); font-style: italic; font-size: 1.05rem; line-height: 1.45; }
 
 /* ---------- Journal ---------- */
 .scans { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 54px 34px; }
@@ -394,7 +394,7 @@ dialog .rec.yes { color: var(--red); }
 .about-pic img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .about-pic figcaption, .pair figcaption { margin-top: 8px; font-family: var(--text); font-size: .76rem; color: var(--muted); }
 .about-text { max-width: 620px; }
-.about-text p { font-size: 1.2rem; line-height: 1.55; }
+.about-text p { font-size: 1rem; line-height: 1.55; }
 .about-lede { font-size: clamp(1.8rem, 3.4vw, 2.7rem) !important; line-height: 1.1 !important; letter-spacing: -.01em; }
 .about-text h2 { margin: 40px 0 6px; font-family: var(--text); font-weight: 400; font-size: var(--small); color: var(--muted); }
 .about-text ul.links { list-style: none; padding: 0; }
@@ -451,10 +451,10 @@ dialog .rec.yes { color: var(--red); }
 .d-row.best .sample-tag { color: inherit; border-color: currentColor; }
 .d-rank { font-family: var(--text); font-size: var(--small); padding-top: 4px; }
 .d-best { margin: 0 0 4px; font-family: var(--text); font-size: var(--small); }
-.d-row h3 { margin: 0 0 4px; font-family: var(--text); font-weight: 400; font-size: 1.15rem; line-height: 1.2; }
+.d-row h3 { margin: 0 0 4px; font-family: var(--text); font-weight: 400; font-size: 1.05rem; line-height: 1.2; }
 .d-note { margin: 10px 0 0; font-size: 1.1rem; line-height: 1.35; }
 .d-people { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 8px 0 0; font-family: var(--text); font-size: var(--small); }
-.d-score { font-family: var(--text); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+.d-score { font-family: var(--text); font-weight: 400; font-size: 1.25rem; line-height: 1.2; }
 .d-score small { font-size: .8rem; font-weight: 400; }
 @media (max-width: 900px) { .drinks { grid-template-columns: minmax(0, 1fr); } }
 .d-how { margin-top: 12px; }
@@ -481,10 +481,10 @@ dialog .rec.yes { color: var(--red); }
 .d-bars table { width: 100%; border-collapse: collapse; }
 .d-bars caption { text-align: left; font-family: var(--text); font-size: var(--title); line-height: 1.2; margin-bottom: 16px; }
 .d-bars thead th { padding: 8px 0; border-bottom: 1px solid var(--ink); font-family: var(--text); font-weight: 400; font-size: var(--small); line-height: 1.3; color: var(--muted); text-align: left; vertical-align: bottom; }
-.d-bars tbody th { padding: 14px 12px 14px 0; text-align: left; font-family: var(--text); font-weight: 400; font-size: 1.15rem; line-height: 1.2; }
+.d-bars tbody th { padding: 14px 12px 14px 0; text-align: left; font-family: var(--text); font-weight: 400; font-size: 1.05rem; line-height: 1.2; }
 .d-bars small { display: block; margin-top: 5px; font-family: var(--text); font-weight: 400; font-size: var(--small); color: var(--muted); }
 .d-bars tbody tr { border-bottom: 1px solid var(--rule); }
-.d-bars td { font-family: var(--text); font-weight: 400; font-size: 1.15rem; }
+.d-bars td { font-family: var(--text); font-weight: 400; font-size: 1.05rem; }
 .d-bars th:not(:first-child), .d-bars td { width: 24%; text-align: right; }
 .d-bars thead th:not(:first-child) { text-align: right; padding-left: 10px; }
 .d-bars tbody a { text-decoration: none; }
