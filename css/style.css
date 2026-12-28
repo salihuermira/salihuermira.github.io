@@ -633,3 +633,10 @@ dialog blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px 
 .photo-credit a, .about-pic figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .photo-credit a:hover, .about-pic figcaption a:hover { color: #fff; }
 .about-pic figcaption a:hover { color: var(--red); }
+
+/* Two black-and-white photos side by side (About) */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pair img { display: block; width: 100%; object-fit: cover; }
+.pair-about { padding: 0 24px 60px; }
+.pair-about img { aspect-ratio: 4 / 5; object-position: 50% 62%; }
+@media (max-width: 700px) { .pair { gap: 6px; } .pair-about { padding: 0 14px 50px; } }
