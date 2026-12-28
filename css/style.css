@@ -153,6 +153,15 @@ button { font: inherit; color: inherit; }
 .quote { flex-direction: column; justify-content: space-between; gap: 28px; padding: 22px 18px 12px; }
 .quote p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1.15; white-space: pre-line; }
 
+/* The table carries on with empty rows down to the footer */
+body[data-page="reading"] { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body[data-page="reading"] main, body[data-page="reading"] .body { flex: 1 0 auto; display: flex; flex-direction: column; }
+body[data-page="reading"] .body { padding-bottom: 0; }
+body[data-page="reading"] .foot-bar { padding-bottom: 84px; }
+body[data-page="reading"] .grid { flex: 1 0 auto; }
+.grid:empty { display: none; }
+.blank { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+
 .empty { text-align: center; padding: 48px 0; color: var(--muted); font-family: var(--mono); font-size: .8rem; }
 
 /* Footer bar */

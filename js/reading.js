@@ -81,7 +81,25 @@
       ? "No saved quotes yet. They'll appear here once you add highlights."
       : "Nothing matches.";
     $("#empty").hidden = count > 0;
+    fillDown();
   }
+
+  // Empty cells: finish the last row, then carry the table on down to the footer
+  const ROW = 58;
+  function fillDown() {
+    const grid = $("#grid");
+    grid.querySelectorAll(".blank").forEach((b) => b.remove());
+    const n = grid.children.length;
+    if (!n) return;
+    grid.style.alignContent = "start";   // measure the rows at their natural height
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    const left = grid.getBoundingClientRect().bottom - grid.lastElementChild.getBoundingClientRect().bottom;
+    const blanks = (cols - (n % cols)) % cols + Math.max(0, Math.floor(left / ROW)) * cols;
+    grid.style.alignContent = "";
+    grid.insertAdjacentHTML("beforeend", `<div class="blank" style="min-height:${ROW}px" aria-hidden="true"></div>`.repeat(blanks));
+  }
+  window.addEventListener("resize", fillDown);
+  document.fonts?.ready.then(fillDown);
 
   function openDetail(r) {
     const sections = [];
