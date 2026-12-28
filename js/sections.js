@@ -70,7 +70,7 @@
           ${w.image && !w.imageSide ? `<figure class="essay-pic"><img src="${esc(w.image)}" alt="">${w.imageCaption ? `<figcaption>${esc(w.imageCaption)}</figcaption>` : ""}</figure>` : ""}
           <div class="essay-body">${w.image && w.imageSide ? `<figure class="essay-side"><img src="${esc(w.image)}" alt="">${w.imageCaption ? `<figcaption>${esc(w.imageCaption)}</figcaption>` : ""}</figure>` : ""}${paras(w.body)}</div>
           <img class="essay-mark" src="images/icon/willow-mark.png" alt="" width="304" height="400">
-          ${w.substack ? `<p class="essay-elsewhere"><a href="${esc(w.substack)}">Like or comment on Substack →</a></p>` : ""}
+          ${w.substack ? `<p class="essay-elsewhere"><a href="${esc(w.substack)}">Tell me what you think →</a></p>` : ""}
         </article>`;
         window.scrollTo(0, $(".bar").offsetTop);
       } else {
