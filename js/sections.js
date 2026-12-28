@@ -159,6 +159,17 @@
       return JSON.parse(new TextDecoder().decode(plain));
     }
     const form = $("#lock"), msg = $("#lock-msg"), secret = $("#secret");
+    const show = (data) => {
+      form.hidden = true; secret.hidden = false;
+      secret.innerHTML = `<button class="relock" id="relock">Lock again</button>` + (data.entries || []).map((x) => `
+        <article class="essay secret-entry">
+          ${x.date ? `<p class="meta">${day(x.date)}</p>` : ""}
+          <h2>${esc(x.title)}</h2>
+          <div class="essay-body">${paras(x.body)}</div>
+        </article>`).join("");
+      $("#relock").addEventListener("click", () => { secret.innerHTML = ""; secret.hidden = true; form.hidden = false; msg.textContent = ""; });
+    };
+    if (P && P.entries) { show(P); $("#relock").remove(); }   // not locked: shown straight away
     if (!P) { msg.textContent = "Nothing has been locked here yet."; form.querySelector("button").disabled = true; }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -167,14 +178,7 @@
       try {
         const data = await decrypt($("#pw").value);
         $("#pw").value = "";
-        form.hidden = true; secret.hidden = false;
-        secret.innerHTML = `<button class="relock" id="relock">Lock again</button>` + (data.entries || []).map((x) => `
-          <article class="essay secret-entry">
-            ${x.date ? `<p class="meta">${day(x.date)}</p>` : ""}
-            <h2>${esc(x.title)}</h2>
-            <div class="essay-body">${paras(x.body)}</div>
-          </article>`).join("");
-        $("#relock").addEventListener("click", () => { secret.innerHTML = ""; secret.hidden = true; form.hidden = false; msg.textContent = ""; });
+        show(data);
       } catch {
         msg.textContent = "That's not the password.";
       }
